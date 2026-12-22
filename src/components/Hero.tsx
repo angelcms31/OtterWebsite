@@ -70,14 +70,7 @@ export default function Hero({ ready, fromLoader }: { ready: boolean; fromLoader
       )}
 
       <div className="wrap relative flex flex-1 flex-col items-center justify-center py-8 text-center">
-        <motion.p {...rise(0)} className="arcade text-pale max-sm:text-[8px]">
-          {hero.label}
-        </motion.p>
-        <motion.p {...rise(1)} className="mt-5 inline-flex items-center gap-3 rounded-full border border-pale/25 bg-night/60 px-4 py-2 text-sm">
-          <span className="pulse-dot relative h-2 w-2 rounded-full bg-ice" />
-          {hero.live}
-        </motion.p>
-        <h1 className="mt-7 font-display text-[clamp(1.75rem,7.5vw,6.5rem)] font-bold leading-[1.02] tracking-tight">
+        <h1 className="font-display text-[clamp(1.75rem,7.5vw,6.5rem)] font-bold leading-[1.02] tracking-tight">
           <span className="sr-only">
             {hero.line1} {hero.line2} {hero.accent}
           </span>
@@ -94,10 +87,10 @@ export default function Hero({ ready, fromLoader }: { ready: boolean; fromLoader
             </span>
           </span>
         </h1>
-        <motion.p {...rise(4)} className="mt-6 max-w-[56ch] text-base leading-relaxed text-pale sm:text-lg">
+        <motion.p {...rise(1)} className="mt-6 max-w-[56ch] text-base leading-relaxed text-pale sm:text-lg">
           {hero.sub}
         </motion.p>
-        <motion.div {...rise(5)} className="mt-8 flex flex-wrap justify-center gap-3">
+        <motion.div {...rise(2)} className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="#team" className="btn-deep">
             {hero.primary}
           </a>

@@ -27,8 +27,6 @@ export const nav = {
 }
 
 export const hero = {
-  label: 'STUDENT-FOUNDED • MANILA • EST. 2026',
-  live: 'NOW LIVE: Otter Digitals · Ottermart',
   line1: 'BUILDING SOFTWARE',
   line2: 'LIKE NO',
   accent: 'OTTER',

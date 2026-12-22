@@ -37,14 +37,9 @@
 .perf { background: repeating-linear-gradient(to right, transparent 0 10px, #0a1330 10px 24px, transparent 24px 34px); }
 
 .blink { animation: blink 1.2s steps(2, jump-none) infinite; }
-.pulse-dot::after {
-  content: ''; position: absolute; inset: 0; border-radius: 99px; background: #9eeaff;
-  animation: ping 1.8s ease-out infinite;
-}
 .breathe { animation: breathe 4s ease-in-out infinite; }
 .bounce-cue { animation: cue 1.6s ease-in-out infinite; }
 @keyframes blink { from { opacity: 1 } to { opacity: .15 } }
-@keyframes ping { from { transform: scale(1); opacity: .8 } to { transform: scale(3); opacity: 0 } }
 @keyframes breathe { 50% { opacity: .5; transform: scale(1.08) } }
 @keyframes cue { 50% { transform: translateY(6px) } }
 

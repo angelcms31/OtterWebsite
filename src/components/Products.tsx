@@ -133,7 +133,7 @@ export default function Products() {
             <p className="flex items-center gap-3 lg:pl-[84px]">
               <span className="arcade text-pale">STATUS</span>
               <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${product.locked ? 'border-dashed border-pale/50 text-pale' : 'border-glow bg-navy'}`}>
-                {product.locked ? <Lock aria-hidden size={12} /> : <span className="h-1.5 w-1.5 rounded-full bg-ice" />}
+                {product.locked && <Lock aria-hidden size={12} />}
                 {product.status}
               </span>
             </p>
