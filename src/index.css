@@ -37,9 +37,13 @@
 .perf { background: repeating-linear-gradient(to right, transparent 0 10px, #0a1330 10px 24px, transparent 24px 34px); }
 
 .blink { animation: blink 1.2s steps(2, jump-none) infinite; }
+.orbit { animation: orbit 14s linear infinite; }
+.float { animation: float 3.6s ease-in-out infinite; }
 .breathe { animation: breathe 4s ease-in-out infinite; }
 .bounce-cue { animation: cue 1.6s ease-in-out infinite; }
 @keyframes blink { from { opacity: 1 } to { opacity: .15 } }
+@keyframes orbit { to { transform: rotate(360deg) } }
+@keyframes float { 50% { transform: translateY(-9px) } }
 @keyframes breathe { 50% { opacity: .5; transform: scale(1.08) } }
 @keyframes cue { 50% { transform: translateY(6px) } }
 

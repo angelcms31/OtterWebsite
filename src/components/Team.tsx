@@ -11,7 +11,7 @@ import Tilt from './Tilt'
 
 const COUNT = team.officers.length + 1
 const JOIN = COUNT - 1
-const AUTOPLAY_MS = 3200
+const AUTOPLAY_MS = 3800
 
 const mod = (n: number) => ((n % COUNT) + COUNT) % COUNT
 /** Shortest signed distance around the ring, so the carousel has no ends. */
@@ -21,14 +21,20 @@ type CardProps = {
   index: number
   officer?: Officer
   position: MotionValue<number>
+  /** 0 = stacked like a deck, 1 = fully dealt out. */
+  spread: MotionValue<number>
   spacing: number
   selected: number
   onPick: (fromKeyboard: boolean) => void
 }
 
-function Card({ index, officer, position, spacing, selected, onPick }: CardProps) {
+function Card({ index, officer, position, spread, spacing, selected, onPick }: CardProps) {
   const offset = useTransform(position, (p) => around(index - p))
-  const x = useTransform(offset, (d) => Math.sign(d) * Math.min(Math.abs(d), 1) * spacing + (d - Math.sign(d) * Math.min(Math.abs(d), 1)) * spacing * 0.82)
+  const x = useTransform(() => {
+    const d = offset.get()
+    const near = Math.max(-1, Math.min(1, d))
+    return (near + (d - near) * 0.82) * spacing * spread.get()
+  })
   const rotateY = useTransform(offset, (d) => Math.max(-1, Math.min(1, d)) * -38)
   const scale = useTransform(offset, (d) => 1.1 - Math.min(Math.abs(d), 3) * 0.13)
   // Cards fade out before they cross from one end of the ring to the other.
@@ -36,53 +42,165 @@ function Card({ index, officer, position, spacing, selected, onPick }: CardProps
   const zIndex = useTransform(offset, (d) => 10 - Math.round(Math.abs(d)))
   const on = index === selected
   const hidden = Math.abs(around(index - selected)) > 2
+  const reduced = useReduced()
+  const spin = useMotionValue(0)
+  const wasOn = useRef(on)
+
+  // The card does a full flip, back face included, each time it takes the stage.
+  useEffect(() => {
+    const arrived = on && !wasOn.current
+    wasOn.current = on
+    if (!arrived || reduced) return
+    const flip = animate(spin, [-360, 0], { duration: 0.95, ease: [0.2, 0.7, 0.2, 1] })
+    return () => {
+      flip.stop()
+      spin.set(0)
+    }
+  }, [on, reduced, spin])
 
   return (
     <motion.div
       className="absolute left-1/2 top-8 -ml-[95px] h-[270px] w-[190px] md:-ml-[115px] md:h-[320px] md:w-[230px]"
       style={{ x, rotateY, scale, opacity, zIndex, pointerEvents: hidden ? 'none' : 'auto' }}
     >
-      <Tilt className="h-full w-full">
-        <button
-          type="button"
-          onClick={(e) => onPick(e.detail === 0)}
-          aria-pressed={officer ? on : undefined}
-          tabIndex={hidden ? -1 : 0}
-          className={`relative flex h-full w-full flex-col overflow-hidden rounded-2xl border text-left ${
-            officer ? 'bg-navy' : 'items-center justify-center border-2 border-dashed border-pale/60 bg-deep text-center'
-          } ${on ? 'border-glow shadow-glow-lg' : officer ? 'border-pale/20 grayscale' : ''}`}
-        >
-          {officer ? (
-            <>
-              <Asset src={officer.photo} alt="" label={`${officer.short} photo`} className="w-full flex-1 !rounded-none" />
-              <span className="block w-full bg-night/85 px-4 py-3">
-                <span className="block font-display text-xl font-bold leading-tight">{officer.short}</span>
-                <span className="block text-xs text-pale">{officer.role}</span>
-              </span>
-            </>
-          ) : (
-            <>
-              <Plus aria-hidden size={30} />
-              <span className="arcade mt-4">{team.join.title}</span>
-              <span className="mt-2 text-sm text-pale">{team.join.text}</span>
-            </>
-          )}
-        </button>
+      <Tilt className={`h-full w-full ${on ? 'float' : ''}`}>
+        <motion.div className="relative h-full w-full" style={{ rotateY: spin, transformStyle: 'preserve-3d' }}>
+          <button
+            type="button"
+            onClick={(e) => onPick(e.detail === 0)}
+            aria-pressed={officer ? on : undefined}
+            tabIndex={hidden ? -1 : 0}
+            className={`relative flex h-full w-full flex-col overflow-hidden rounded-2xl border text-left [backface-visibility:hidden] ${
+              officer ? 'bg-navy' : 'items-center justify-center border-2 border-dashed border-pale/60 bg-deep text-center'
+            } ${on ? 'border-glow shadow-glow-lg' : officer ? 'border-pale/25' : ''}`}
+          >
+            {officer ? (
+              <>
+                <Asset src={officer.photo} alt="" label={`${officer.short} photo`} className="w-full flex-1 !rounded-none" />
+                <span className="block w-full bg-night/85 px-4 py-3">
+                  <span className="block font-display text-xl font-bold leading-tight">{officer.short}</span>
+                  <span className="block text-xs text-pale">{officer.role}</span>
+                </span>
+              </>
+            ) : (
+              <>
+                <Plus aria-hidden size={30} />
+                <span className="arcade mt-4">{team.join.title}</span>
+                <span className="mt-2 text-sm text-pale">{team.join.text}</span>
+              </>
+            )}
+            {officer && (
+              <span aria-hidden className={`absolute inset-0 bg-night transition-opacity duration-300 ${on ? 'opacity-0' : 'opacity-20'}`} />
+            )}
+            {on && !reduced && (
+              <motion.span
+                aria-hidden
+                className="absolute -inset-y-10 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+                initial={{ x: '-160%' }}
+                animate={{ x: '360%' }}
+                transition={{ duration: 0.8, delay: 0.75, ease: 'easeInOut' }}
+              />
+            )}
+          </button>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 grid place-items-center rounded-2xl border-2 border-glow bg-gradient-to-br from-royal to-navy [backface-visibility:hidden] [transform:rotateY(180deg)]"
+          >
+            <span className="grid h-24 w-24 place-items-center rounded-full border-2 border-dashed border-pale/70 pt-2 font-display text-3xl font-bold">
+              OSS
+            </span>
+          </span>
+        </motion.div>
       </Tilt>
     </motion.div>
   )
 }
 
-function Profile({ officer, on }: { officer: Officer; on: boolean }) {
+/** Spinning light rings the selected card stands on. */
+function Platform() {
+  return (
+    <div
+      aria-hidden
+      className="absolute left-1/2 top-[150px] h-[340px] w-[340px] md:top-[150px] md:h-[440px] md:w-[440px]"
+      style={{ transform: 'translateX(-50%) rotateX(76deg)' }}
+    >
+      <div className="breathe absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgba(61,109,255,.85),rgba(30,75,210,.35)_60%,transparent)]" />
+      <div className="orbit absolute inset-2 rounded-full border-[6px] border-dashed border-glow" />
+      <div className="orbit absolute inset-14 rounded-full border-4 border-dotted border-pale [animation-direction:reverse]" />
+    </div>
+  )
+}
+
+function Burst() {
+  return Array.from({ length: 18 }, (_, i) => {
+    const angle = (i / 18) * Math.PI * 2
+    const reach = i % 2 ? 1 : 1.35
+    return (
+      <motion.span
+        key={i}
+        aria-hidden
+        className={`pointer-events-none absolute left-1/2 top-[190px] h-2 w-2 ${i % 3 ? 'bg-glow' : 'bg-ice'}`}
+        initial={{ x: 0, y: 0, opacity: 0, rotate: 0 }}
+        animate={{ x: Math.cos(angle) * 210 * reach, y: Math.sin(angle) * 175 * reach, opacity: [0, 1, 0], rotate: 180 }}
+        transition={{ duration: 0.9, delay: 0.3, ease: 'easeOut' }}
+      />
+    )
+  })
+}
+
+function RisingName({ name }: { name: string }) {
+  let n = 0
   return (
     <>
-      <h3 className="mt-4 text-center font-display text-[clamp(1.9rem,4.4vw,3.5rem)] font-bold leading-none">{officer.name}</h3>
+      <span className="sr-only">{name}</span>
+      <span aria-hidden>
+        {name.split(' ').map((word, w) => (
+          <span key={w}>
+            <span className="inline-block overflow-hidden whitespace-nowrap pt-[.12em] align-bottom">
+              {word.split('').map((char, i) => (
+                <motion.span
+                  key={i}
+                  className="inline-block"
+                  initial={{ y: '115%' }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 + n++ * 0.02, ease: [0.2, 0.8, 0.2, 1] }}
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </span>{' '}
+          </span>
+        ))}
+      </span>
+    </>
+  )
+}
+
+function Profile({ officer, on }: { officer: Officer; on: boolean }) {
+  const reduced = useReduced()
+  return (
+    <>
+      <h3 className="mt-4 text-center font-display text-[clamp(1.9rem,4.4vw,3.5rem)] font-bold leading-none">
+        <RisingName key={String(on)} name={officer.name} />
+      </h3>
       <div className="mt-7 grid items-center gap-4 lg:grid-cols-[1fr_300px_1fr] lg:gap-3">
-        <Asset
-          src={officer.photo}
-          alt={`Portrait of ${officer.name}`}
-          className="mx-auto h-[300px] w-[240px] rounded-2xl lg:order-2 lg:h-[350px] lg:w-[290px]"
-        />
+        <motion.div
+          className="relative mx-auto h-[300px] w-[240px] overflow-hidden rounded-2xl lg:order-2 lg:h-[350px] lg:w-[290px]"
+          initial={false}
+          animate={on ? { y: 0, scale: 1 } : { y: 40, scale: 0.92 }}
+          transition={{ type: 'spring', stiffness: 170, damping: 18 }}
+        >
+          <Asset src={officer.photo} alt={`Portrait of ${officer.name}`} className="h-full w-full" />
+          {on && !reduced && (
+            <motion.span
+              aria-hidden
+              className="absolute inset-x-0 top-0 h-full border-b-2 border-ice bg-gradient-to-t from-glow/50 to-transparent to-40%"
+              initial={{ y: '-100%' }}
+              animate={{ y: '102%' }}
+              transition={{ duration: 0.9, delay: 0.15, ease: 'easeInOut' }}
+            />
+          )}
+        </motion.div>
         {/* The key remounts the callouts so their lines redraw on each selection. */}
         <div key={`role-${on}`} className="lg:order-1">
           <Callout side="left" index={0} label="Role">
@@ -129,6 +247,12 @@ export default function Team() {
   const grabbed = useRef(start)
   const dragged = useRef(false)
   const autoplay = playing && !reduced
+  const running = autoplay && !resting && visible
+  const spread = useMotionValue(reduced ? 1 : 0)
+
+  useEffect(() => {
+    if (visible) animate(spread, 1, reduced ? { duration: 0 } : { type: 'spring', stiffness: 70, damping: 13 })
+  }, [visible, reduced, spread])
 
   const moveTo = (n: number) => {
     target.current = n
@@ -142,10 +266,10 @@ export default function Team() {
   }
 
   useEffect(() => {
-    if (!autoplay || resting || !visible) return
+    if (!running) return
     const timer = setTimeout(() => moveTo(target.current + 1), AUTOPLAY_MS)
     return () => clearTimeout(timer)
-  })
+  }, [running, selected])
 
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
@@ -176,7 +300,7 @@ export default function Team() {
       >
         <div ref={stage} role="group" aria-roledescription="carousel" aria-label="OSS officers" onKeyDown={onKey} className="relative mt-8">
           <motion.div
-            className="relative h-[350px] cursor-grab touch-pan-y select-none active:cursor-grabbing md:h-[400px]"
+            className="relative h-[410px] cursor-grab touch-pan-y select-none active:cursor-grabbing md:h-[470px]"
             style={{ perspective: 1100 }}
             onPointerDownCapture={() => (dragged.current = false)}
             onPanStart={() => {
@@ -188,12 +312,15 @@ export default function Team() {
             onPan={(_, info) => position.set(grabbed.current - info.offset.x / spacing)}
             onPanEnd={(_, info) => moveTo(Math.round(position.get() - (info.velocity.x * 0.15) / spacing))}
           >
+            <Platform />
+            {!reduced && <Burst key={selected} />}
             {Array.from({ length: COUNT }, (_, i) => (
               <Card
                 key={i}
                 index={i}
                 officer={team.officers[i]}
                 position={position}
+                spread={spread}
                 spacing={spacing}
                 selected={selected}
                 onPick={(fromKeyboard) => pick(i, fromKeyboard)}
@@ -205,7 +332,32 @@ export default function Team() {
               <ChevronLeft size={20} />
             </button>
             {!reduced && (
-              <button type="button" aria-label={playing ? 'Pause carousel' : 'Play carousel'} onClick={() => setPlaying(!playing)} className={control}>
+              <button
+                type="button"
+                aria-label={playing ? 'Pause carousel' : 'Play carousel'}
+                onClick={() => setPlaying(!playing)}
+                className={`relative ${control}`}
+              >
+                {running && (
+                  <svg
+                    key={selected}
+                    aria-hidden
+                    viewBox="0 0 44 44"
+                    className="absolute -inset-px -rotate-90 text-ice"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                  >
+                    <motion.circle
+                      cx="22"
+                      cy="22"
+                      r="20.5"
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: AUTOPLAY_MS / 1000, ease: 'linear' }}
+                    />
+                  </svg>
+                )}
                 {playing ? <Pause size={18} /> : <Play size={18} />}
               </button>
             )}
