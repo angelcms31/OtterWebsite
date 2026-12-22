@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: #0a1330; color-scheme: dark; }
+  body {
+    @apply bg-night font-body text-white antialiased;
+    overflow-x: clip;
+  }
+  ::selection { background: #1e4bd2; color: #fff; }
+  :focus-visible { outline: 2px solid #9eeaff; outline-offset: 4px; }
+  section[id] { scroll-margin-top: 72px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+  .title { @apply font-display text-[clamp(2.4rem,5.6vw,4.75rem)] font-bold leading-[1.02] tracking-tight; text-wrap: balance; }
+  .arcade { @apply font-arcade text-[10px] leading-relaxed tracking-wide; }
+  .glass { @apply rounded-2xl border border-pale/15 bg-deep/70; box-shadow: inset 0 1px 0 rgba(207,224,255,.12); }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0.5; }
+  .btn-white { @apply btn bg-white text-night; }
+  .btn-deep { @apply btn border border-glow/60 bg-navy text-white shadow-glow; }
+  .btn-outline { @apply btn border border-pale/45 text-white; }
+  .field { @apply w-full rounded-xl border border-pale/35 bg-night/80 px-4 py-3 text-base text-white; }
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+}
+
+/* Stage light: cone, scanlines, film perforations */
+.cone {
+  background: linear-gradient(to top, rgba(61,109,255,.62), rgba(30,75,210,.26) 45%, transparent 88%);
+  clip-path: polygon(32% 100%, 68% 100%, 100% 0, 0 0);
+}
+.cone-wrap { filter: blur(26px); }
+.scanlines { background: repeating-linear-gradient(to bottom, rgba(10,19,48,.42) 0 1px, transparent 1px 4px); }
+.perf { background: repeating-linear-gradient(to right, transparent 0 10px, #0a1330 10px 24px, transparent 24px 34px); }
+
+.blink { animation: blink 1.2s steps(2, jump-none) infinite; }
+.pulse-dot::after {
+  content: ''; position: absolute; inset: 0; border-radius: 99px; background: #9eeaff;
+  animation: ping 1.8s ease-out infinite;
+}
+.breathe { animation: breathe 4s ease-in-out infinite; }
+.bounce-cue { animation: cue 1.6s ease-in-out infinite; }
+@keyframes blink { from { opacity: 1 } to { opacity: .15 } }
+@keyframes ping { from { transform: scale(1); opacity: .8 } to { transform: scale(3); opacity: 0 } }
+@keyframes breathe { 50% { opacity: .5; transform: scale(1.08) } }
+@keyframes cue { 50% { transform: translateY(6px) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .btn, .btn:hover, .btn:active { transform: none; }
+}
