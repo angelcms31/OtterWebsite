@@ -1,0 +1,150 @@
+import { useRef, useState, type KeyboardEvent } from 'react'
+import { motion } from 'motion/react'
+import { ArrowUpRight, Lock } from 'lucide-react'
+import { products, type Product } from '../content'
+import { useReduced } from '../lib/useMediaQuery'
+import Asset from './Asset'
+import Callout from './Callout'
+import Reveal from './Reveal'
+
+function Screen({ product, glitch }: { product: Product; glitch: boolean }) {
+  const shot = (alt: string) => (
+    <Asset src={product.image} alt={alt} label={`${product.name} preview`} fit="contain" className="h-full w-full !rounded-none" />
+  )
+  return (
+    <div className="relative">
+      <div aria-hidden className="breathe absolute -inset-8 rounded-full bg-[radial-gradient(closest-side,rgba(61,109,255,.55),transparent)]" />
+      <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl border-2 bg-deep shadow-glow-lg ${product.locked ? 'border-dashed border-pale/50' : 'border-glow'}`}>
+        <div className={`h-full w-full ${product.locked ? 'opacity-55' : ''}`}>{shot(`${product.name} preview`)}</div>
+        {glitch &&
+          [
+            { x: -14, tint: 'bg-[#ff2d55]' },
+            { x: 14, tint: 'bg-[#2dd9ff]' },
+          ].map(({ x, tint }) => (
+            <motion.div
+              key={x}
+              aria-hidden
+              className="absolute inset-0 mix-blend-screen"
+              initial={{ x, opacity: 0.85 }}
+              animate={{ x: [x, -x / 2, x / 3], opacity: [0.85, 0.7, 0] }}
+              transition={{ duration: 0.15, ease: 'linear' }}
+            >
+              {shot('')}
+              <div className={`absolute inset-0 mix-blend-multiply ${tint}`} />
+            </motion.div>
+          ))}
+        {product.locked && (
+          <div aria-hidden className="absolute inset-0 grid place-items-center">
+            <span className="grid h-16 w-16 place-items-center rounded-full border border-pale/50 bg-night">
+              <Lock size={26} />
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default function Products() {
+  const [active, setActive] = useState(0)
+  const [switched, setSwitched] = useState(false)
+  const reduced = useReduced()
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const product = products.items[active]
+
+  const select = (i: number) => {
+    if (i === active) return
+    setSwitched(true)
+    setActive(i)
+  }
+  const onKey = (e: KeyboardEvent) => {
+    const last = products.items.length - 1
+    const next = {
+      ArrowRight: active === last ? 0 : active + 1,
+      ArrowLeft: active === 0 ? last : active - 1,
+      Home: 0,
+      End: last,
+    }[e.key]
+    if (next === undefined) return
+    e.preventDefault()
+    select(next)
+    tabs.current[next]?.focus()
+  }
+
+  const external = product.link?.href.startsWith('http')
+
+  return (
+    <section id="products" className="overflow-hidden py-24 sm:py-28">
+      <div className="wrap">
+        <Reveal>
+          <div role="tablist" aria-label="Products" onKeyDown={onKey} className="grid grid-cols-2 gap-1 rounded-2xl border border-pale/20 bg-deep p-1.5 md:grid-cols-4">
+            {products.items.map((p, i) => (
+              <button
+                key={p.id}
+                ref={(el) => {
+                  tabs.current[i] = el
+                }}
+                type="button"
+                role="tab"
+                id={`tab-${p.id}`}
+                aria-selected={i === active}
+                aria-controls="product-panel"
+                tabIndex={i === active ? 0 : -1}
+                onClick={() => select(i)}
+                className={`relative min-h-12 rounded-xl px-3 text-[15px] font-medium ${i === active ? 'text-white' : 'text-pale hover:text-white'}`}
+              >
+                {i === active && (
+                  <motion.span
+                    layoutId="product-tab"
+                    className="absolute inset-0 rounded-xl bg-royal shadow-glow"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="relative inline-flex items-center gap-2">
+                  {p.name}
+                  {p.locked && <Lock aria-hidden size={14} />}
+                </span>
+              </button>
+            ))}
+          </div>
+        </Reveal>
+
+        <div
+          role="tabpanel"
+          id="product-panel"
+          aria-labelledby={`tab-${product.id}`}
+          className="mt-12 grid items-center gap-10 lg:min-h-[480px] lg:grid-cols-[250px_minmax(0,1fr)_330px] lg:gap-6"
+        >
+          <div>
+            <h2 className="title lg:!text-[2.9rem]">{products.title}</h2>
+            <motion.div key={product.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+              <h3 className="mt-7 font-display text-2xl font-bold">{product.name}</h3>
+              <p className="mt-2 leading-relaxed text-pale">{product.description}</p>
+              {product.link && (
+                <a href={product.link.href} {...(external && { target: '_blank', rel: 'noreferrer' })} className="btn-white mt-6">
+                  {product.link.label}
+                  {external && <ArrowUpRight aria-hidden size={18} />}
+                </a>
+              )}
+            </motion.div>
+          </div>
+          <Screen key={product.id} product={product} glitch={switched && !reduced} />
+          <div key={`callouts-${product.id}`} className="grid gap-5">
+            <p className="flex items-center gap-3 lg:pl-[84px]">
+              <span className="arcade text-pale">STATUS</span>
+              <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${product.locked ? 'border-dashed border-pale/50 text-pale' : 'border-glow bg-navy'}`}>
+                {product.locked ? <Lock aria-hidden size={12} /> : <span className="h-1.5 w-1.5 rounded-full bg-ice" />}
+                {product.status}
+              </span>
+            </p>
+            {product.callouts.map((text, i) => (
+              <Callout key={text} side="right" index={i}>
+                {text}
+              </Callout>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
