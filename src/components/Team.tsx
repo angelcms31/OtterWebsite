@@ -116,18 +116,31 @@ function Card({ index, officer, position, spread, spacing, selected, onPick }: C
   )
 }
 
-/** Spinning light rings the selected card stands on. */
+/** Light pad under the selected card. It sits below every card, so nothing overlaps. */
 function Platform() {
   return (
-    <div
+    <svg
       aria-hidden
-      className="absolute left-1/2 top-[150px] h-[340px] w-[340px] md:top-[150px] md:h-[440px] md:w-[440px]"
-      style={{ transform: 'translateX(-50%) rotateX(76deg)' }}
+      viewBox="0 0 400 100"
+      fill="none"
+      className="pointer-events-none absolute left-1/2 top-[318px] w-[320px] -translate-x-1/2 overflow-visible md:top-[372px] md:w-[380px]"
     >
-      <div className="breathe absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgba(61,109,255,.85),rgba(30,75,210,.35)_60%,transparent)]" />
-      <div className="orbit absolute inset-2 rounded-full border-[6px] border-dashed border-glow" />
-      <div className="orbit absolute inset-14 rounded-full border-4 border-dotted border-pale [animation-direction:reverse]" />
-    </div>
+      <defs>
+        <radialGradient id="pad-light">
+          <stop offset="0" stopColor="#3d6dff" stopOpacity="0.85" />
+          <stop offset="0.6" stopColor="#1e4bd2" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#1e4bd2" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="200" cy="50" rx="196" ry="47" fill="url(#pad-light)" />
+      <ellipse cx="200" cy="50" rx="194" ry="46" stroke="#3d6dff" strokeWidth="2" />
+      <ellipse cx="200" cy="50" rx="138" ry="31" stroke="#cfe0ff" strokeOpacity="0.45" strokeWidth="1.25" />
+      {/* A light gliding around the rim: a wide soft stroke under a thin bright one. */}
+      <g className="glide" stroke="#9eeaff" strokeLinecap="round" strokeDasharray="18 82">
+        <ellipse cx="200" cy="50" rx="194" ry="46" pathLength="100" strokeWidth="8" strokeOpacity="0.25" />
+        <ellipse cx="200" cy="50" rx="194" ry="46" pathLength="100" strokeWidth="2.5" />
+      </g>
+    </svg>
   )
 }
 
@@ -327,7 +340,7 @@ export default function Team() {
               />
             ))}
           </motion.div>
-          <div className="flex justify-center gap-3">
+          <div className="mt-4 flex justify-center gap-3">
             <button type="button" aria-label="Previous officer" onClick={() => choose(target.current - 1)} className={control}>
               <ChevronLeft size={20} />
             </button>
