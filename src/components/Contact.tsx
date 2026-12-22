@@ -1,0 +1,135 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { motion, useInView } from 'motion/react'
+import { contact } from '../content'
+import { useReduced } from '../lib/useMediaQuery'
+import Reveal from './Reveal'
+
+const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined
+
+function Countdown() {
+  const ref = useRef<HTMLSpanElement>(null)
+  const visible = useInView(ref)
+  const reduced = useReduced()
+  const [n, setN] = useState(9)
+  useEffect(() => {
+    if (!visible || reduced) return
+    const id = setInterval(() => setN((v) => (v === 0 ? 9 : v - 1)), 1000)
+    return () => clearInterval(id)
+  }, [visible, reduced])
+  return (
+    <span ref={ref} aria-hidden className="inline-block w-[1em] font-arcade text-4xl text-white">
+      <motion.span key={n} className="inline-block" initial={{ scale: 1.35, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.3 }}>
+        {n}
+      </motion.span>
+    </span>
+  )
+}
+
+export default function Contact() {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail' | 'error' | 'offline'>('idle')
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = e.currentTarget
+    const data = new FormData(form)
+    if (endpoint) {
+      setStatus('sending')
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        if (!res.ok) throw new Error(String(res.status))
+        form.reset()
+        setStatus('sent')
+      } catch {
+        setStatus('error')
+      }
+    } else if (contact.email) {
+      const subject = encodeURIComponent(`Project inquiry from ${data.get('name')}`)
+      const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`)
+      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`
+      setStatus('mail')
+    } else {
+      setStatus('offline')
+    }
+  }
+
+  const message = {
+    idle: '',
+    sending: 'Sending your message…',
+    sent: 'Message sent. We’ll reply by email.',
+    mail: 'Your email app should open with the message ready to send.',
+    error: 'Your message didn’t send. Check your connection and try again.',
+    offline: 'This form isn’t connected yet. Please message us on Instagram or TikTok for now.',
+  }[status]
+
+  return (
+    <section id="contact" className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_100%,rgba(30,75,210,.65),transparent_62%)] py-24 sm:py-28">
+      <div className="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <Reveal>
+          <h2 className="font-display text-[clamp(3.1rem,7vw,6.25rem)] font-bold leading-none tracking-tight">{contact.title}</h2>
+          <p aria-hidden className="mt-6 flex items-center gap-7">
+            <span className="blink font-arcade text-xl text-ice">{contact.yes}</span>
+            <Countdown />
+          </p>
+          <p className="mt-7 max-w-[36ch] text-xl leading-relaxed">{contact.copy}</p>
+          <dl className="mt-9 grid gap-3">
+            <div className="flex gap-4">
+              <dt className="w-24 text-pale">Email</dt>
+              <dd>
+                {contact.email ? (
+                  <a href={`mailto:${contact.email}`} className="underline decoration-glow underline-offset-4">
+                    {contact.email}
+                  </a>
+                ) : (
+                  contact.emailPlaceholder
+                )}
+              </dd>
+            </div>
+            {contact.socials.map((s) => (
+              <div key={s.platform} className="flex gap-4">
+                <dt className="w-24 text-pale">{s.platform}</dt>
+                <dd>
+                  {s.href ? (
+                    <a href={s.href} target="_blank" rel="noreferrer" className="underline decoration-glow underline-offset-4">
+                      {s.handle}
+                    </a>
+                  ) : (
+                    s.handle
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+
+        <Reveal index={1}>
+          <form onSubmit={submit} className="glass grid gap-5 p-6 sm:p-8">
+            <label className="grid gap-2 text-sm">
+              Name
+              <input className="field" name="name" autoComplete="name" required />
+            </label>
+            <label className="grid gap-2 text-sm">
+              Email
+              <input className="field" type="email" name="email" autoComplete="email" required />
+            </label>
+            <label className="grid gap-2 text-sm">
+              Message
+              <textarea className="field min-h-36 resize-y" name="message" required />
+            </label>
+            <motion.button
+              type="submit"
+              disabled={status === 'sending'}
+              whileTap={{ y: 6 }}
+              transition={{ duration: 0.08 }}
+              className="min-h-14 rounded-xl bg-white text-lg font-semibold text-night shadow-[0_6px_0_#3d6dff] disabled:opacity-60"
+            >
+              {contact.submit}
+            </motion.button>
+            <p role="status" className="min-h-6 text-sm text-pale">
+              {message}
+            </p>
+          </form>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
