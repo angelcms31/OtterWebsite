@@ -71,6 +71,7 @@ export type Officer = {
   name: string
   short: string
   role: string
+  founder?: boolean
   leads: string
   track?: string
   photo: string
@@ -79,7 +80,6 @@ export type Officer = {
 export const team = {
   title: 'Meet the otters',
   panelLabel: 'CHARACTER SELECT',
-  note: 'Founded by Christian, Railey and Shawn. All officers also serve as Camp Counselors in Otter Camp.',
   defaultId: 'railey',
   join: { title: '+ YOUR SPOT', text: 'Join the otters' },
   officers: [
@@ -106,6 +106,7 @@ export const team = {
       name: 'Railey Miguel B. Frias',
       short: 'Railey',
       role: 'Chief Executive Officer',
+      founder: true,
       leads: 'Leads overall direction, strategy and partnerships.',
       photo: asset('team/railey.png'),
     },
@@ -114,6 +115,7 @@ export const team = {
       name: 'Christian Andrei V. Santiago',
       short: 'Christian',
       role: 'Chief Technology Officer',
+      founder: true,
       leads: 'Leads product engineering and the technical direction of Otter Digitals, Ottermart and Otter Org.',
       track: 'Tech',
       photo: asset('team/christian.png'),
@@ -123,6 +125,7 @@ export const team = {
       name: 'Shawn Kieffer E. Goyena',
       short: 'Shawn',
       role: 'Chief Marketing Officer',
+      founder: true,
       leads: 'Leads branding, social media and user growth.',
       track: 'Ops/Marketing',
       photo: asset('team/shawn.png'),
@@ -265,20 +268,6 @@ export const camp = {
     { src: asset('camp/surface-day-2.jpg'), caption: 'Surface Day, photo 2' },
     { src: asset('camp/surface-day-3.jpg'), caption: 'Surface Day, photo 3' },
   ],
-}
-
-export const partners = {
-  community: {
-    label: 'COMMUNITY PARTNER',
-    items: [{ name: 'GDGoC PLM', logo: asset('partners/gdgoc-plm.png') }],
-  },
-  sponsors: {
-    label: 'SPONSORS',
-    items: [
-      { name: 'Sponsor 1', logo: asset('partners/sponsor-1.png') },
-      { name: 'Sponsor 2', logo: asset('partners/sponsor-2.png') },
-    ],
-  },
 }
 
 // TODO: fill in `email` and the Facebook `href`. Empty values show as plain text, not broken links.

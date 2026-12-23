@@ -78,7 +78,10 @@ function Card({ index, officer, position, spread, spacing, selected, onPick }: C
               <>
                 <Asset src={officer.photo} alt="" label={`${officer.short} photo`} className="w-full flex-1 !rounded-none" />
                 <span className="block w-full bg-night/85 px-4 py-3">
-                  <span className="block font-display text-xl font-bold leading-tight">{officer.short}</span>
+                  <span className="flex items-baseline justify-between gap-2">
+                    <span className="font-display text-xl font-bold leading-tight">{officer.short}</span>
+                    {officer.founder && <span className="text-xs font-medium text-ice">Founder</span>}
+                  </span>
                   <span className="block text-xs text-pale">{officer.role}</span>
                 </span>
               </>
@@ -217,7 +220,7 @@ function Profile({ officer, on }: { officer: Officer; on: boolean }) {
         {/* The key remounts the callouts so their lines redraw on each selection. */}
         <div key={`role-${on}`} className="lg:order-1">
           <Callout side="left" index={0} label="Role">
-            {officer.role}
+            {officer.founder ? `Founder & ${officer.role}` : officer.role}
           </Callout>
         </div>
         <div key={`more-${on}`} className="grid gap-4 lg:order-3 lg:gap-10">
@@ -407,7 +410,6 @@ export default function Team() {
           </div>
         </div>
       </div>
-      <p className="mx-auto mt-6 max-w-[62ch] px-5 text-center text-sm text-pale">{team.note}</p>
     </section>
   )
 }
