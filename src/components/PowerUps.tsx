@@ -26,33 +26,35 @@ function Burst({ delay }: { delay: number }) {
 export default function PowerUps() {
   const reduced = useReduced()
   return (
-    <section id="why" className="bg-gradient-to-b from-night to-deep py-24 sm:py-28">
+    <section id="why" className="bg-gradient-to-b from-night to-deep py-16 sm:py-28">
       <div className="wrap">
         <Reveal>
           <h2 className="title">{powerUps.title}</h2>
         </Reveal>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" style={{ perspective: 1200 }}>
+        <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4" style={{ perspective: 1200 }}>
           {powerUps.items.map((item, i) => {
             const Icon = icons[item.icon]
             return (
               <motion.article
                 key={item.title}
                 data-cursor
-                className="glass p-6"
+                className="glass flex gap-4 p-5 sm:block sm:p-6"
                 initial={{ opacity: 0, scale: 0.6, rotateY: 100 }}
                 whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
                 viewport={inView}
                 transition={{ type: 'spring', stiffness: 130, damping: 15, delay: i * 0.09 }}
               >
-                <div className="relative h-14 w-14">
+                <div className="relative h-14 w-14 shrink-0">
                   {!reduced && <Burst delay={0.35 + i * 0.09} />}
                   <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-royal shadow-glow">
                     <Icon aria-hidden size={26} />
                   </span>
                 </div>
-                <h3 className="mt-6 font-display text-2xl font-bold leading-tight">{item.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-pale">{item.text}</p>
-                {item.source && <p className="mt-3 text-xs text-pale">{item.source}</p>}
+                <div>
+                  <h3 className="pt-1 font-display text-xl font-bold leading-tight sm:mt-6 sm:pt-0 sm:text-2xl">{item.title}</h3>
+                  <p className="mt-2 text-[15px] sm:mt-3 leading-relaxed text-pale">{item.text}</p>
+                  {item.source && <p className="mt-3 text-xs text-pale">{item.source}</p>}
+                </div>
               </motion.article>
             )
           })}

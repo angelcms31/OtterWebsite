@@ -14,7 +14,9 @@ function Screen({ product, glitch }: { product: Product; glitch: boolean }) {
   return (
     <div className="relative">
       <div aria-hidden className="breathe absolute -inset-8 rounded-full bg-[radial-gradient(closest-side,rgba(61,109,255,.55),transparent)]" />
-      <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl border-2 bg-deep shadow-glow-lg ${product.locked ? 'border-dashed border-pale/50' : 'border-glow'}`}>
+      <div
+        className={`relative aspect-[4/3] overflow-hidden rounded-2xl border-2 bg-deep shadow-glow-lg ${product.locked ? 'border-dashed border-pale/50' : 'border-glow'}`}
+      >
         <div className={`h-full w-full ${product.locked ? 'opacity-55' : ''}`}>{shot(`${product.name} preview`)}</div>
         {glitch &&
           [
@@ -74,10 +76,15 @@ export default function Products() {
   const external = product.link?.href.startsWith('http')
 
   return (
-    <section id="products" className="overflow-hidden py-24 sm:py-28">
+    <section id="products" className="overflow-hidden py-16 sm:py-28">
       <div className="wrap">
         <Reveal>
-          <div role="tablist" aria-label="Products" onKeyDown={onKey} className="grid grid-cols-2 gap-1 rounded-2xl border border-pale/20 bg-deep p-1.5 md:grid-cols-4">
+          <div
+            role="tablist"
+            aria-label="Products"
+            onKeyDown={onKey}
+            className="grid grid-cols-2 gap-1 rounded-2xl border border-pale/20 bg-deep p-1.5 md:grid-cols-4"
+          >
             {products.items.map((p, i) => (
               <button
                 key={p.id}
@@ -113,9 +120,9 @@ export default function Products() {
           role="tabpanel"
           id="product-panel"
           aria-labelledby={`tab-${product.id}`}
-          className="mt-12 grid items-center gap-10 lg:min-h-[480px] lg:grid-cols-[250px_minmax(0,1fr)_330px] lg:gap-6"
+          className="mt-9 grid items-center gap-8 md:grid-cols-2 lg:mt-12 lg:min-h-[480px] lg:grid-cols-[250px_minmax(0,1fr)_330px] lg:gap-6"
         >
-          <div>
+          <div className="md:col-span-2 lg:col-span-1">
             <h2 className="title lg:!text-[2.9rem]">{products.title}</h2>
             <motion.div key={product.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
               <h3 className="mt-7 font-display text-2xl font-bold">{product.name}</h3>
@@ -132,7 +139,9 @@ export default function Products() {
           <div key={`callouts-${product.id}`} className="grid gap-5">
             <p className="flex items-center gap-3 lg:pl-[84px]">
               <span className="arcade text-pale">STATUS</span>
-              <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${product.locked ? 'border-dashed border-pale/50 text-pale' : 'border-glow bg-navy'}`}>
+              <span
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${product.locked ? 'border-dashed border-pale/50 text-pale' : 'border-glow bg-navy'}`}
+              >
                 {product.locked && <Lock aria-hidden size={12} />}
                 {product.status}
               </span>
