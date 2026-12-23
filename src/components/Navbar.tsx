@@ -41,7 +41,7 @@ export default function Navbar() {
         className={`absolute inset-0 border-b border-pale/15 bg-night/75 backdrop-blur-lg transition-opacity duration-300 ${solid || open ? 'opacity-100' : 'opacity-0'}`}
       />
       <nav aria-label="Main" className="relative mx-auto flex h-[72px] max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#home" className="shrink-0 rounded-lg">
+        <a href="#home" className="shrink-0 rounded-lg py-1">
           <Logo />
         </a>
         <ul className="hidden items-center gap-1 lg:flex">
@@ -70,7 +70,7 @@ export default function Navbar() {
         </div>
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full border border-pale/35 lg:hidden"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-pale/35 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -89,10 +89,10 @@ export default function Navbar() {
             transition={{ duration: 0.2 }}
             className="absolute inset-x-0 top-[72px] max-h-[calc(100dvh-72px)] overflow-y-auto border-b border-pale/15 bg-night px-5 pb-6 lg:hidden"
           >
-            <ul>
+            <ul className="gap-x-8 [@media(max-height:480px)]:grid [@media(max-height:480px)]:grid-cols-2">
               {nav.links.map(({ id, label }) => (
                 <li key={id} className="border-b border-pale/10">
-                  <a href={`#${id}`} onClick={() => setOpen(false)} className="block py-4 text-lg">
+                  <a href={`#${id}`} onClick={() => setOpen(false)} className="block py-4 text-lg [@media(max-height:480px)]:py-2.5">
                     {label}
                   </a>
                 </li>

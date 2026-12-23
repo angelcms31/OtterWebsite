@@ -55,7 +55,7 @@ export default function Hero({ ready, fromLoader }: { ready: boolean; fromLoader
         <motion.div
           aria-hidden
           style={{ rotate }}
-          className="absolute bottom-[118px] left-1/2 -ml-[max(46vw,220px)] h-[78%] w-[max(92vw,440px)] origin-bottom"
+          className="absolute bottom-[118px] [@media(max-height:480px)]:bottom-[22px] left-1/2 -ml-[max(46vw,220px)] h-[78%] w-[max(92vw,440px)] origin-bottom"
         >
           <motion.div
             className="cone-wrap absolute inset-0"
@@ -69,8 +69,8 @@ export default function Hero({ ready, fromLoader }: { ready: boolean; fromLoader
         </motion.div>
       )}
 
-      <div className="wrap relative flex flex-1 flex-col items-center justify-center py-8 text-center">
-        <h1 className="font-display text-[clamp(1.75rem,7.5vw,6.5rem)] font-bold leading-[1.02] tracking-tight">
+      <div className="wrap relative flex flex-1 flex-col items-center justify-center py-8 text-center [@media(max-height:480px)]:py-3">
+        <h1 className="font-display text-[clamp(1.4rem,min(7.5vw,17svh),6.5rem)] font-bold leading-[1.02] tracking-tight">
           <span className="sr-only">
             {hero.line1} {hero.line2} {hero.accent}
           </span>
@@ -87,10 +87,10 @@ export default function Hero({ ready, fromLoader }: { ready: boolean; fromLoader
             </span>
           </span>
         </h1>
-        <motion.p {...rise(1)} className="mt-6 max-w-[56ch] text-base leading-relaxed text-pale sm:text-lg">
+        <motion.p {...rise(1)} className="mt-6 max-w-[56ch] [@media(max-height:480px)]:mt-3 text-base leading-relaxed text-pale sm:text-lg">
           {hero.sub}
         </motion.p>
-        <motion.div {...rise(2)} className="mt-8 flex flex-wrap justify-center gap-3">
+        <motion.div {...rise(2)} className="mt-8 flex flex-wrap [@media(max-height:480px)]:mt-5 justify-center gap-3">
           <a href="#team" className="btn-deep">
             {hero.primary}
           </a>
@@ -100,7 +100,7 @@ export default function Hero({ ready, fromLoader }: { ready: boolean; fromLoader
         </motion.div>
       </div>
 
-      <div className="relative flex h-[120px] flex-col items-center">
+      <div className="relative flex h-[120px] flex-col [@media(max-height:480px)]:h-6 items-center">
         <div className="h-1 w-[min(86vw,760px)]">
           {ready && (
             <motion.div layoutId="light-bar" className="h-1 w-full rounded-full" transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}>
@@ -114,7 +114,7 @@ export default function Hero({ ready, fromLoader }: { ready: boolean; fromLoader
             </motion.div>
           )}
         </div>
-        <a href="#about" className="mt-7 flex flex-col items-center gap-2 p-2 text-pale">
+        <a href="#about" className="mt-7 flex flex-col items-center gap-2 p-2 [@media(max-height:480px)]:hidden text-pale">
           <span className="arcade">{hero.scroll}</span>
           <ChevronDown aria-hidden size={18} className="bounce-cue" />
         </a>

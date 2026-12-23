@@ -11,7 +11,7 @@ export default function Dust({ className }: { className?: string }) {
     let h = 0
     let frame = 0
     let last = 0
-    const dots = Array.from({ length: 70 }, () => ({
+    const dots = Array.from({ length: window.innerWidth < 768 ? 32 : 70 }, () => ({
       x: Math.random(),
       y: Math.random(),
       r: 0.6 + Math.random() * 1.6,

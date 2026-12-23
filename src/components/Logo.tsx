@@ -14,7 +14,7 @@ export default function Logo({ full }: { full?: boolean }) {
         alt={brand.name}
         width={full ? 900 : 640}
         height={full ? 100 : 32}
-        className={`h-auto ${full ? 'w-[230px] sm:w-[260px]' : 'w-[185px]'}`}
+        className={`h-auto ${full ? 'w-[230px] sm:w-[260px]' : 'w-[150px] min-[375px]:w-[185px]'}`}
       />
     </span>
   )
