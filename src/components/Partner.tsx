@@ -34,7 +34,15 @@ export default function Partner() {
             />
           </div>
           <motion.div variants={from(140)}>
-            <Asset src={partner.logo} alt={`${partner.name} logo`} className={`${tile} bg-white`} />
+            <a
+              href={partner.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${partner.name} on Facebook`}
+              className="block rounded-3xl transition-transform duration-200 hover:-translate-y-1.5"
+            >
+              <Asset src={partner.logo} alt="" className={`${tile} bg-white`} />
+            </a>
           </motion.div>
         </motion.div>
         <Reveal className="mt-10">
