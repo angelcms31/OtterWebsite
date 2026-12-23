@@ -6,6 +6,7 @@ import { scrollToId } from '../lib/scroll'
 import { useMediaQuery, useReduced } from '../lib/useMediaQuery'
 import Asset from './Asset'
 import Callout from './Callout'
+import { LogoMark } from './Logo'
 import Reveal from './Reveal'
 import Tilt from './Tilt'
 
@@ -109,9 +110,7 @@ function Card({ index, officer, position, spread, spacing, selected, onPick }: C
             aria-hidden
             className="pointer-events-none absolute inset-0 grid place-items-center rounded-2xl border-2 border-glow bg-gradient-to-br from-royal to-navy [backface-visibility:hidden] [transform:rotateY(180deg)]"
           >
-            <span className="grid h-24 w-24 place-items-center rounded-full border-2 border-dashed border-pale/70 pt-2 font-display text-3xl font-bold">
-              OSS
-            </span>
+            <LogoMark className="h-28 w-28" />
           </span>
         </motion.div>
       </Tilt>

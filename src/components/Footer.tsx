@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="border-t border-pale/15 bg-night py-12">
       <Reveal className="wrap flex flex-col gap-9">
         <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
-          <Logo />
+          <Logo full />
           <ul className="flex flex-wrap gap-x-6 text-sm">
             {nav.links.map((l) => (
               <li key={l.id}>

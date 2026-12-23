@@ -4,8 +4,9 @@ const asset = (path: string) => `/assets/${path}`
 
 export const brand = {
   name: 'Otter Software Systems',
-  logo: asset('logo/oss-logo.svg'),
-  wordmark: asset('logo/oss-wordmark.svg'),
+  logo: asset('logo/oss-logo.webp'),
+  wordmark: asset('logo/oss-wordmark.webp'),
+  wordmarkFull: asset('logo/oss-wordmark-full.webp'),
 }
 
 export const loader = {
@@ -268,6 +269,14 @@ export const camp = {
     { src: asset('camp/surface-day-2.jpg'), caption: 'Surface Day, photo 2' },
     { src: asset('camp/surface-day-3.jpg'), caption: 'Surface Day, photo 3' },
   ],
+}
+
+export const partner = {
+  label: 'CO-OP MODE',
+  title: 'Otter + MRKR TechFix',
+  text: 'Otter Software Systems is in partnership with MRKR TechFix.',
+  name: 'MRKR TechFix',
+  logo: asset('partners/mrkr-techfix.webp'),
 }
 
 // TODO: fill in `email` and the Facebook `href`. Empty values show as plain text, not broken links.

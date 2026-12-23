@@ -1,24 +1,21 @@
-import { useState } from 'react'
 import { brand } from '../content'
 
-/** Round logo plus wordmark. Falls back to set type until the files are added. */
-export default function Logo() {
-  const [mark, setMark] = useState(true)
-  const [word, setWord] = useState(true)
+export function LogoMark({ className, alt = '' }: { className: string; alt?: string }) {
+  return <img src={brand.logo} alt={alt} width={512} height={512} draggable={false} className={className} />
+}
+
+/** Round logo plus wordmark. `full` adds the "Software Development Services" line. */
+export default function Logo({ full }: { full?: boolean }) {
   return (
-    <span className="flex items-center gap-2.5">
-      {mark ? (
-        <img src={brand.logo} alt="" width={36} height={36} className="h-9 w-9" onError={() => setMark(false)} />
-      ) : (
-        <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full border border-glow bg-navy text-[11px] font-semibold">
-          OSS
-        </span>
-      )}
-      {word ? (
-        <img src={brand.wordmark} alt={brand.name} className="h-6 w-auto max-w-[170px]" onError={() => setWord(false)} />
-      ) : (
-        <span className="whitespace-nowrap text-sm font-semibold">{brand.name}</span>
-      )}
+    <span className="flex items-center gap-3">
+      <LogoMark className={full ? 'h-14 w-14' : 'h-10 w-10'} />
+      <img
+        src={full ? brand.wordmarkFull : brand.wordmark}
+        alt={brand.name}
+        width={full ? 900 : 640}
+        height={full ? 100 : 32}
+        className={`h-auto ${full ? 'w-[230px] sm:w-[260px]' : 'w-[185px]'}`}
+      />
     </span>
   )
 }
