@@ -3,7 +3,9 @@ import { motion, useInView } from 'motion/react'
 import { contact } from '../content'
 import { useReduced } from '../lib/useMediaQuery'
 import Reveal from './Reveal'
+import SocialIcon from './SocialIcon'
 
+const channels = [{ platform: 'Email', handle: contact.email, href: `mailto:${contact.email}` }, ...contact.socials]
 const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined
 
 function Countdown() {
@@ -79,30 +81,26 @@ export default function Contact() {
             <Countdown />
           </p>
           <p className="mt-7 max-w-[36ch] text-xl leading-relaxed">{contact.copy}</p>
-          <dl className="mt-7 grid max-[374px]:text-sm">
-            <div className="flex items-center gap-3 sm:gap-4">
-              <dt className="w-20 shrink-0 text-pale min-[375px]:w-24">Email</dt>
-              <dd>
-                <a href={`mailto:${contact.email}`} className="inline-block py-2.5 max-[374px]:py-3 underline decoration-glow underline-offset-4">
-                  {contact.email}
+          <ul className="mt-8 flex flex-wrap gap-3 max-[359px]:max-w-[180px]">
+            {channels.map(({ platform, handle, href }) => (
+              <li key={platform} className="group relative">
+                <a
+                  href={href}
+                  {...(platform !== 'Email' && { target: '_blank', rel: 'noreferrer' })}
+                  aria-label={`${platform}: ${handle}`}
+                  className="peer grid h-12 w-12 place-items-center rounded-full border border-pale/30 bg-night/50 text-white transition-transform duration-200 hover:-translate-y-1 hover:border-glow hover:bg-royal"
+                >
+                  <SocialIcon platform={platform} />
                 </a>
-              </dd>
-            </div>
-            {contact.socials.map((s) => (
-              <div key={s.platform} className="flex items-center gap-3 sm:gap-4">
-                <dt className="w-20 shrink-0 text-pale min-[375px]:w-24">{s.platform}</dt>
-                <dd>
-                  {s.href ? (
-                    <a href={s.href} target="_blank" rel="noreferrer" className="inline-block py-2.5 max-[374px]:py-3 underline decoration-glow underline-offset-4">
-                      {s.handle}
-                    </a>
-                  ) : (
-                    s.handle
-                  )}
-                </dd>
-              </div>
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-xs text-pale opacity-0 transition-opacity duration-200 group-hover:opacity-100 peer-focus-visible:opacity-100"
+                >
+                  {platform}
+                </span>
+              </li>
             ))}
-          </dl>
+          </ul>
         </Reveal>
 
         <Reveal index={1}>
