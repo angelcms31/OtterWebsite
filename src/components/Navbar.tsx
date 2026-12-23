@@ -7,10 +7,9 @@ import Logo from './Logo'
 function useActiveSection() {
   const [active, setActive] = useState('home')
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: '-40% 0px -59% 0px' },
-    )
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)), {
+      rootMargin: '-40% 0px -59% 0px',
+    })
     nav.links.forEach(({ id }) => {
       const el = document.getElementById(id)
       if (el) io.observe(el)
@@ -61,9 +60,6 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
-          <a href={nav.ottermart.href} target="_blank" rel="noreferrer" className="btn-outline !min-h-11 !px-4 !text-sm">
-            {nav.ottermart.label}
-          </a>
           <a href="#contact" className="btn-white !min-h-11 !px-4 !text-sm">
             {nav.cta}
           </a>
@@ -98,10 +94,7 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <a href={nav.ottermart.href} target="_blank" rel="noreferrer" className="btn-outline !px-3">
-                {nav.ottermart.label}
-              </a>
+            <div className="mt-5 grid">
               <a href="#contact" onClick={() => setOpen(false)} className="btn-white !px-3">
                 {nav.cta}
               </a>

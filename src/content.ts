@@ -26,7 +26,6 @@ export const nav = {
     { id: 'otter-camp', label: 'Otter Camp' },
     { id: 'contact', label: 'Contact' },
   ],
-  ottermart: { label: 'Ottermart', href: 'https://ottermart.org' },
   cta: 'Work with us',
 }
 
