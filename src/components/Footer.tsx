@@ -11,24 +11,24 @@ export default function Footer() {
             <Logo full />
           </div>
           <div className="flex flex-col gap-3 lg:items-end lg:gap-1">
-            <ul className="flex flex-wrap gap-x-6 text-sm">
+            <ul className="flex flex-wrap gap-x-5 text-sm sm:gap-x-6">
               {nav.links.map((l) => (
                 <li key={l.id}>
-                  <a href={`#${l.id}`} className="block py-2 text-pale hover:text-white">
+                  <a href={`#${l.id}`} className="block py-3 text-pale lg:py-2 hover:text-white">
                     {l.label}
                   </a>
                 </li>
               ))}
             </ul>
-            <ul className="flex flex-wrap gap-x-6 text-sm">
+            <ul className="flex flex-wrap gap-x-5 text-sm sm:gap-x-6">
               {contact.socials.map((s) => (
                 <li key={s.platform}>
                   {s.href ? (
-                    <a href={s.href} target="_blank" rel="noreferrer" className="block py-2 text-pale hover:text-white">
+                    <a href={s.href} target="_blank" rel="noreferrer" className="block py-3 text-pale lg:py-2 hover:text-white">
                       {s.platform}
                     </a>
                   ) : (
-                    <span className="block py-2 text-pale">{s.platform}</span>
+                    <span className="block py-3 text-pale lg:py-2">{s.platform}</span>
                   )}
                 </li>
               ))}

@@ -67,31 +67,33 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_100%,rgba(30,75,210,.65),transparent_62%)] py-24 sm:py-28"
+      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_100%,rgba(30,75,210,.65),transparent_62%)] py-16 sm:py-28"
     >
       <div className="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <Reveal>
-          <h2 className="font-display text-[clamp(3.1rem,7vw,6.25rem)] font-bold leading-none tracking-tight">{contact.title}</h2>
+          <h2 className="font-display text-[clamp(2.6rem,13.5vw,3.4rem)] sm:text-[clamp(3.4rem,7vw,6.25rem)] font-bold leading-none tracking-tight">
+            {contact.title}
+          </h2>
           <p aria-hidden className="mt-6 flex items-center gap-7">
             <span className="blink font-arcade text-xl text-ice">{contact.yes}</span>
             <Countdown />
           </p>
           <p className="mt-7 max-w-[36ch] text-xl leading-relaxed">{contact.copy}</p>
-          <dl className="mt-9 grid gap-3">
-            <div className="flex gap-4">
-              <dt className="w-24 text-pale">Email</dt>
+          <dl className="mt-7 grid max-[374px]:text-sm">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <dt className="w-20 shrink-0 text-pale min-[375px]:w-24">Email</dt>
               <dd>
-                <a href={`mailto:${contact.email}`} className="underline decoration-glow underline-offset-4">
+                <a href={`mailto:${contact.email}`} className="inline-block py-2.5 max-[374px]:py-3 underline decoration-glow underline-offset-4">
                   {contact.email}
                 </a>
               </dd>
             </div>
             {contact.socials.map((s) => (
-              <div key={s.platform} className="flex gap-4">
-                <dt className="w-24 text-pale">{s.platform}</dt>
+              <div key={s.platform} className="flex items-center gap-3 sm:gap-4">
+                <dt className="w-20 shrink-0 text-pale min-[375px]:w-24">{s.platform}</dt>
                 <dd>
                   {s.href ? (
-                    <a href={s.href} target="_blank" rel="noreferrer" className="underline decoration-glow underline-offset-4">
+                    <a href={s.href} target="_blank" rel="noreferrer" className="inline-block py-2.5 max-[374px]:py-3 underline decoration-glow underline-offset-4">
                       {s.handle}
                     </a>
                   ) : (

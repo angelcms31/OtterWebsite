@@ -4,20 +4,20 @@ import Asset from './Asset'
 import { LogoMark } from './Logo'
 import Reveal from './Reveal'
 
-const tile = 'h-36 w-36 overflow-hidden rounded-3xl shadow-glow sm:h-60 sm:w-60'
+const tile = 'h-[min(36vw,9rem)] w-[min(36vw,9rem)] overflow-hidden rounded-3xl shadow-glow sm:h-60 sm:w-60'
 const slide = { type: 'spring', stiffness: 110, damping: 15 } as const
 const from = (x: number) => ({ hide: { x, opacity: 0 }, show: { x: 0, opacity: 1, transition: slide } })
 
 /** Two logos slide in from each side, then a beam of light links them. */
 export default function Partner() {
   return (
-    <section id="partner" className="overflow-hidden py-24 sm:py-28">
+    <section id="partner" className="overflow-hidden py-16 sm:py-28">
       <div className="wrap flex flex-col items-center text-center">
         {/* The row is watched, not the logos: on phones they start outside the screen. */}
         <motion.div className="flex items-center" initial="hide" whileInView="show" viewport={{ once: true, amount: 0.4 }}>
           <motion.div variants={from(-140)}>
             <div className={`${tile} grid place-items-center border border-glow bg-deep`}>
-              <LogoMark alt={`${brand.name} logo`} className="h-24 w-24 sm:h-40 sm:w-40" />
+              <LogoMark alt={`${brand.name} logo`} className="h-[68%] w-[68%]" />
             </div>
           </motion.div>
           <div aria-hidden className="relative h-1 w-10 sm:w-28">
