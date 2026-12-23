@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { animate, motion, useInView, useMotionValue, useTransform, type MotionValue } from 'motion/react'
-import { ChevronLeft, ChevronRight, Pause, Play, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { team, type Officer } from '../content'
 import { scrollToId } from '../lib/scroll'
 import { useMediaQuery, useReduced } from '../lib/useMediaQuery'
@@ -13,6 +13,8 @@ import Tilt from './Tilt'
 const COUNT = team.officers.length + 1
 const JOIN = COUNT - 1
 const AUTOPLAY_MS = 3800
+/** Longer pause after someone picks a card, so they have time to read. */
+const AFTER_PICK_MS = 10000
 
 const mod = (n: number) => ((n % COUNT) + COUNT) % COUNT
 /** Shortest signed distance around the ring, so the carousel has no ends. */
@@ -253,10 +255,51 @@ function Join() {
   )
 }
 
+const nameAt = (i: number) => team.officers[mod(i)]?.short ?? team.join.text
+
+/**
+ * Invisible strip along one side of the carousel. Only the side under the mouse lights up,
+ * with a slim arrow and the name of the next officer. Touch screens swipe instead.
+ */
+function Edge({ side, name, onClick }: { side: 'left' | 'right'; name: string; onClick: () => void }) {
+  const left = side === 'left'
+  return (
+    <button
+      type="button"
+      data-cursor-quiet
+      aria-label={left ? 'Previous officer' : 'Next officer'}
+      onClick={onClick}
+      className={`group/edge absolute inset-y-0 z-20 w-[12%] opacity-0 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:pointer-events-none ${left ? 'left-0' : 'right-0'}`}
+    >
+      <span
+        aria-hidden
+        className={`absolute inset-y-0 w-[180%] ${left ? 'left-0 bg-[radial-gradient(ellipse_60%_50%_at_0%_50%,rgba(61,109,255,.6),transparent)]' : 'right-0 bg-[radial-gradient(ellipse_60%_50%_at_100%_50%,rgba(61,109,255,.6),transparent)]'}`}
+      />
+      <span
+        aria-hidden
+        className={`absolute inset-y-0 flex items-center gap-3 transition-transform duration-300 ease-out group-hover/edge:translate-x-0 group-focus-visible/edge:translate-x-0 ${left ? 'left-5 -translate-x-4 xl:left-8' : 'right-5 translate-x-4 flex-row-reverse xl:right-8'}`}
+      >
+        <svg
+          viewBox="0 0 16 56"
+          className={`h-14 w-4 ${left ? '' : '-scale-x-100'}`}
+          fill="none"
+          stroke="#fff"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M14 2 L2 28 L14 54" />
+        </svg>
+        <span className="hidden whitespace-nowrap pt-1 font-display text-lg font-semibold xl:block">{name}</span>
+      </span>
+    </button>
+  )
+}
+
 export default function Team() {
   const start = team.officers.findIndex((o) => o.id === team.defaultId)
   const [selected, setSelected] = useState(start)
-  const [playing, setPlaying] = useState(true)
+  const [wait, setWait] = useState(AUTOPLAY_MS)
   const [resting, setResting] = useState(false)
   const reduced = useReduced()
   const spacing = useMediaQuery('(min-width: 768px)') ? 235 : 165
@@ -266,8 +309,7 @@ export default function Team() {
   const target = useRef(start) // Keeps counting past the last card; mod() maps it to an officer.
   const grabbed = useRef(start)
   const dragged = useRef(false)
-  const autoplay = playing && !reduced
-  const running = autoplay && !resting && visible
+  const running = !reduced && !resting && visible
   const spread = useMotionValue(reduced ? 1 : 0)
 
   useEffect(() => {
@@ -281,15 +323,18 @@ export default function Team() {
     else animate(position, n, { type: 'spring', stiffness: 120, damping: 20 })
   }
   const choose = (n: number) => {
-    setPlaying(false)
+    setWait(AFTER_PICK_MS)
     moveTo(n)
   }
 
   useEffect(() => {
     if (!running) return
-    const timer = setTimeout(() => moveTo(target.current + 1), AUTOPLAY_MS)
+    const timer = setTimeout(() => {
+      setWait(AUTOPLAY_MS)
+      moveTo(target.current + 1)
+    }, wait)
     return () => clearTimeout(timer)
-  }, [running, selected])
+  }, [running, selected, wait])
 
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
@@ -302,8 +347,6 @@ export default function Team() {
     choose(target.current + around(i - selected))
     if (i === JOIN) scrollToId('contact')
   }
-
-  const control = 'grid h-11 w-11 place-items-center rounded-full border border-pale/40'
 
   return (
     <section id="team" className="relative overflow-hidden bg-gradient-to-b from-night via-deep to-night py-16 sm:py-28">
@@ -327,10 +370,14 @@ export default function Team() {
               dragged.current = true
               grabbed.current = position.get()
               position.stop()
-              setPlaying(false)
+              setWait(AFTER_PICK_MS)
             }}
             onPan={(_, info) => position.set(grabbed.current - info.offset.x / spacing)}
-            onPanEnd={(_, info) => moveTo(Math.round(position.get() - (info.velocity.x * 0.15) / spacing))}
+            onPanEnd={(_, info) => {
+              // A quick flick helps finish the move, but never skips an extra card.
+              const flick = Math.max(-0.5, Math.min(0.5, (info.velocity.x * 0.15) / spacing))
+              moveTo(Math.round(position.get() - flick))
+            }}
           >
             <Platform />
             {!reduced && <Burst key={selected} />}
@@ -347,48 +394,12 @@ export default function Team() {
               />
             ))}
           </motion.div>
-          <div className="mt-4 flex justify-center gap-3">
-            <button type="button" aria-label="Previous officer" onClick={() => choose(target.current - 1)} className={control}>
-              <ChevronLeft size={20} />
-            </button>
-            {!reduced && (
-              <button
-                type="button"
-                aria-label={playing ? 'Pause carousel' : 'Play carousel'}
-                onClick={() => setPlaying(!playing)}
-                className={`relative ${control}`}
-              >
-                {running && (
-                  <svg
-                    key={selected}
-                    aria-hidden
-                    viewBox="0 0 44 44"
-                    className="absolute -inset-px -rotate-90 text-ice"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <motion.circle
-                      cx="22"
-                      cy="22"
-                      r="20.5"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: AUTOPLAY_MS / 1000, ease: 'linear' }}
-                    />
-                  </svg>
-                )}
-                {playing ? <Pause size={18} /> : <Play size={18} />}
-              </button>
-            )}
-            <button type="button" aria-label="Next officer" onClick={() => choose(target.current + 1)} className={control}>
-              <ChevronRight size={20} />
-            </button>
-          </div>
+          <Edge side="left" name={nameAt(selected - 1)} onClick={() => choose(target.current - 1)} />
+          <Edge side="right" name={nameAt(selected + 1)} onClick={() => choose(target.current + 1)} />
         </div>
 
-        <div className="wrap mt-10">
-          <div aria-live={autoplay ? 'off' : 'polite'} className="glass relative overflow-hidden px-4 py-7 sm:px-8 sm:py-8">
+        <div className="wrap mt-6">
+          <div aria-live={running ? 'off' : 'polite'} className="glass relative overflow-hidden px-4 py-7 sm:px-8 sm:py-8">
             <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_70%,rgba(30,75,210,.55),transparent_60%)]" />
             <p className="arcade relative text-center text-pale">{team.panelLabel}</p>
             {/* All profiles share one grid cell, so the panel height never jumps. */}

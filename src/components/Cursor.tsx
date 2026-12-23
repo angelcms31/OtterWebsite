@@ -18,7 +18,8 @@ function Ring() {
     const move = (e: PointerEvent) => {
       x.set(e.clientX - 14)
       y.set(e.clientY - 14)
-      setBig(e.target instanceof Element && !!e.target.closest('a, button, [data-cursor]'))
+      const over = e.target instanceof Element ? e.target.closest('a, button, [data-cursor]') : null
+      setBig(!!over && !over.hasAttribute('data-cursor-quiet'))
     }
     window.addEventListener('pointermove', move, { passive: true })
     return () => window.removeEventListener('pointermove', move)
