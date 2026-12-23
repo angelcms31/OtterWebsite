@@ -11,7 +11,6 @@ import Hero from './components/Hero'
 import Loader from './components/Loader'
 import Marquee from './components/Marquee'
 import Navbar from './components/Navbar'
-import Partners from './components/Partners'
 import PowerUps from './components/PowerUps'
 import Products from './components/Products'
 import Reach from './components/Reach'
@@ -65,7 +64,6 @@ export default function App() {
         <PowerUps />
         <Values />
         <Camp />
-        <Partners />
         <Contact />
       </main>
       <Footer />
