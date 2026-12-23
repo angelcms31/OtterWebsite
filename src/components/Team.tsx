@@ -200,7 +200,7 @@ function Profile({ officer, on }: { officer: Officer; on: boolean }) {
       </h3>
       <div className="mt-7 grid items-center gap-4 lg:grid-cols-[1fr_300px_1fr] lg:gap-3">
         <motion.div
-          className="relative mx-auto h-[300px] w-[240px] overflow-hidden rounded-2xl lg:order-2 lg:h-[350px] lg:w-[290px]"
+          className="relative mx-auto h-[240px] w-[192px] sm:h-[300px] sm:w-[240px] overflow-hidden rounded-2xl lg:order-2 lg:h-[350px] lg:w-[290px]"
           initial={false}
           animate={on ? { y: 0, scale: 1 } : { y: 40, scale: 0.92 }}
           transition={{ type: 'spring', stiffness: 170, damping: 18 }}
@@ -306,7 +306,7 @@ export default function Team() {
   const control = 'grid h-11 w-11 place-items-center rounded-full border border-pale/40'
 
   return (
-    <section id="team" className="relative overflow-hidden bg-gradient-to-b from-night via-deep to-night py-24 sm:py-28">
+    <section id="team" className="relative overflow-hidden bg-gradient-to-b from-night via-deep to-night py-16 sm:py-28">
       <Reveal className="wrap text-center">
         <h2 className="title">{team.title}</h2>
       </Reveal>
@@ -388,7 +388,7 @@ export default function Team() {
         </div>
 
         <div className="wrap mt-10">
-          <div aria-live={autoplay ? 'off' : 'polite'} className="glass relative overflow-hidden px-5 py-8 sm:px-8">
+          <div aria-live={autoplay ? 'off' : 'polite'} className="glass relative overflow-hidden px-4 py-7 sm:px-8 sm:py-8">
             <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_70%,rgba(30,75,210,.55),transparent_60%)]" />
             <p className="arcade relative text-center text-pale">{team.panelLabel}</p>
             {/* All profiles share one grid cell, so the panel height never jumps. */}

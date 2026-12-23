@@ -140,7 +140,7 @@ function HorizontalMap() {
 
 function VerticalMap() {
   return (
-    <div className="pt-24">
+    <div className="pt-16 sm:pt-24">
       <Intro />
       <ol className="wrap mt-12">
         {story.levels.map((level, i) => (
@@ -159,7 +159,7 @@ function VerticalMap() {
               <Node level={level} on />
             </span>
             <Reveal className={`glass flex-1 p-5 ${level.locked ? 'border-dashed' : ''}`}>
-              {!level.locked && <p className="arcade mb-2 text-[8px] text-pale">{story.toast}</p>}
+              {!level.locked && <p className="arcade mb-2 !text-[10px] text-pale">{story.toast}</p>}
               <LevelText level={level} />
             </Reveal>
           </li>
@@ -174,7 +174,7 @@ export default function Story() {
   return (
     <section id="about">
       {pinned ? <HorizontalMap /> : <VerticalMap />}
-      <div className="wrap grid gap-5 pb-24 pt-12 md:grid-cols-2 lg:pt-6">
+      <div className="wrap grid gap-5 pb-16 pt-12 sm:pb-24 md:grid-cols-2 lg:pt-6">
         {story.pillars.map((p, i) => (
           <Reveal key={p.title} index={i} className="glass p-7 sm:p-9">
             <h3 className="font-display text-3xl font-bold">{p.title}</h3>
