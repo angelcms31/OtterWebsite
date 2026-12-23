@@ -277,20 +277,20 @@ export const partner = {
   text: 'Otter Software Systems is in partnership with MRKR TechFix.',
   name: 'MRKR TechFix',
   logo: asset('partners/mrkr-techfix.webp'),
+  href: 'https://www.facebook.com/share/1AKGJRqA7S/',
 }
 
-// TODO: fill in `email` and the Facebook `href`. Empty values show as plain text, not broken links.
 export const contact = {
   title: 'CONTINUE?',
   yes: 'YES',
   copy: "Have an idea or a project? Let's build it — like no otter.",
   submit: 'Insert coin',
-  email: '',
-  emailPlaceholder: '[EMAIL]',
+  email: 'otterdigitals@gmail.com',
   socials: [
-    { platform: 'Facebook', handle: 'Otter Software Systems', href: '' },
-    { platform: 'Instagram', handle: '@otter.software', href: 'https://www.instagram.com/otter.software' },
+    { platform: 'Facebook', handle: 'Otter Software Systems', href: 'https://www.facebook.com/profile.php?id=61589876264556' },
+    { platform: 'Instagram', handle: '@otter.software', href: 'https://www.instagram.com/otter.software/' },
     { platform: 'TikTok', handle: '@otterdigitals', href: 'https://www.tiktok.com/@otterdigitals' },
+    { platform: 'LinkedIn', handle: 'Otter Software Systems', href: 'https://www.linkedin.com/company/otter-software-system/' },
   ],
 }
 

@@ -17,7 +17,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <ul className="flex gap-6 text-sm">
+          <ul className="flex flex-wrap gap-x-6 text-sm">
             {contact.socials.map((s) => (
               <li key={s.platform}>
                 {s.href ? (

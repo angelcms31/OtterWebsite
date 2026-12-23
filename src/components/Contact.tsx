@@ -18,7 +18,13 @@ function Countdown() {
   }, [visible, reduced])
   return (
     <span ref={ref} aria-hidden className="inline-block w-[1em] font-arcade text-4xl text-white">
-      <motion.span key={n} className="inline-block" initial={{ scale: 1.35, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.3 }}>
+      <motion.span
+        key={n}
+        className="inline-block"
+        initial={{ scale: 1.35, opacity: 0.4 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.3 }}
+      >
         {n}
       </motion.span>
     </span>
@@ -26,7 +32,7 @@ function Countdown() {
 }
 
 export default function Contact() {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail' | 'error' | 'offline'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail' | 'error'>('idle')
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -42,13 +48,11 @@ export default function Contact() {
       } catch {
         setStatus('error')
       }
-    } else if (contact.email) {
+    } else {
       const subject = encodeURIComponent(`Project inquiry from ${data.get('name')}`)
       const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`)
       window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`
       setStatus('mail')
-    } else {
-      setStatus('offline')
     }
   }
 
@@ -56,13 +60,15 @@ export default function Contact() {
     idle: '',
     sending: 'Sending your message…',
     sent: 'Message sent. We’ll reply by email.',
-    mail: 'Your email app should open with the message ready to send.',
+    mail: `Your email app should open with the message ready to send. If it doesn’t, write to ${contact.email}.`,
     error: 'Your message didn’t send. Check your connection and try again.',
-    offline: 'This form isn’t connected yet. Please message us on Instagram or TikTok for now.',
   }[status]
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_100%,rgba(30,75,210,.65),transparent_62%)] py-24 sm:py-28">
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_100%,rgba(30,75,210,.65),transparent_62%)] py-24 sm:py-28"
+    >
       <div className="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <Reveal>
           <h2 className="font-display text-[clamp(3.1rem,7vw,6.25rem)] font-bold leading-none tracking-tight">{contact.title}</h2>
@@ -75,13 +81,9 @@ export default function Contact() {
             <div className="flex gap-4">
               <dt className="w-24 text-pale">Email</dt>
               <dd>
-                {contact.email ? (
-                  <a href={`mailto:${contact.email}`} className="underline decoration-glow underline-offset-4">
-                    {contact.email}
-                  </a>
-                ) : (
-                  contact.emailPlaceholder
-                )}
+                <a href={`mailto:${contact.email}`} className="underline decoration-glow underline-offset-4">
+                  {contact.email}
+                </a>
               </dd>
             </div>
             {contact.socials.map((s) => (
