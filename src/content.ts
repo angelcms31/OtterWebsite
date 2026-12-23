@@ -2,6 +2,9 @@
 
 const asset = (path: string) => `/assets/${path}`
 
+/** Facebook group, used in the team, contact and footer sections. */
+const communityUrl = 'https://www.facebook.com/groups/28520764287545404/'
+
 export const brand = {
   name: 'Otter Software Systems',
   logo: asset('logo/oss-logo.webp'),
@@ -82,7 +85,12 @@ export const team = {
   title: 'Meet the otters',
   panelLabel: 'CHARACTER SELECT',
   defaultId: 'railey',
-  join: { title: '+ YOUR SPOT', text: 'Join the otters' },
+  join: {
+    title: '+ YOUR SPOT',
+    text: 'Join the otters',
+    community: { label: 'Join Otter Community', href: communityUrl },
+    contact: 'Contact us',
+  },
   officers: [
     {
       id: 'lea',
@@ -288,6 +296,7 @@ export const contact = {
   email: 'otterdigitals@gmail.com',
   socials: [
     { platform: 'Facebook', handle: 'Otter Software Systems', href: 'https://www.facebook.com/profile.php?id=61589876264556' },
+    { platform: 'Community', handle: 'Otter Community', href: communityUrl },
     { platform: 'Instagram', handle: '@otter.software', href: 'https://www.instagram.com/otter.software/' },
     { platform: 'TikTok', handle: '@otterdigitals', href: 'https://www.tiktok.com/@otterdigitals' },
     { platform: 'LinkedIn', handle: 'Otter Software Systems', href: 'https://www.linkedin.com/company/otter-software-system/' },

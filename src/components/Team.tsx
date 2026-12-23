@@ -241,9 +241,14 @@ function Join() {
   return (
     <div className="flex h-full flex-col items-center justify-center py-12 text-center">
       <h3 className="title">{team.join.text}</h3>
-      <a href="#contact" className="btn-white mt-7">
-        Contact us
-      </a>
+      <div className="mt-7 flex flex-wrap justify-center gap-3">
+        <a href={team.join.community.href} target="_blank" rel="noreferrer" className="btn-white">
+          {team.join.community.label}
+        </a>
+        <a href="#contact" className="btn-outline">
+          {team.join.contact}
+        </a>
+      </div>
     </div>
   )
 }
