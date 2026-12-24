@@ -1,5 +1,5 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
-import { motion } from 'motion/react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { motion, useInView } from 'motion/react'
 import { ArrowUpRight, Lock } from 'lucide-react'
 import { products, type Product } from '../content'
 import { useReduced } from '../lib/useMediaQuery'
@@ -7,17 +7,32 @@ import Asset from './Asset'
 import Callout from './Callout'
 import Reveal from './Reveal'
 
-function Screen({ product, glitch }: { product: Product; glitch: boolean }) {
-  const shot = (alt: string) => (
-    <Asset src={product.image} alt={alt} label={`${product.name} preview`} fit="contain" className="h-full w-full !rounded-none" />
+/** Shown in the frame while a product has no screenshot yet. */
+function ComingSoon() {
+  return (
+    <div className="flex h-full w-full flex-col items-center justify-center gap-5 bg-[radial-gradient(ellipse_at_50%_100%,rgba(30,75,210,.6),transparent_70%)]">
+      <span aria-hidden className="grid h-16 w-16 place-items-center rounded-full border border-pale/50 bg-night">
+        <Lock size={26} />
+      </span>
+      <p className="font-arcade text-sm sm:text-lg">COMING SOON</p>
+    </div>
   )
+}
+
+function Screen({ product, glitch }: { product: Product; glitch: boolean }) {
+  const shot = (alt: string) =>
+    product.image ? (
+      <Asset src={product.image} alt={alt} label={`${product.name} preview`} eager className="h-full w-full !rounded-none" />
+    ) : (
+      <ComingSoon />
+    )
   return (
     <div className="relative">
       <div aria-hidden className="breathe absolute -inset-8 rounded-full bg-[radial-gradient(closest-side,rgba(61,109,255,.55),transparent)]" />
       <div
-        className={`relative aspect-[4/3] overflow-hidden rounded-2xl border-2 bg-deep shadow-glow-lg ${product.locked ? 'border-dashed border-pale/50' : 'border-glow'}`}
+        className={`relative aspect-[1.72] overflow-hidden rounded-2xl border-2 bg-deep shadow-glow-lg ${product.locked ? 'border-dashed border-pale/50' : 'border-glow'}`}
       >
-        <div className={`h-full w-full ${product.locked ? 'opacity-55' : ''}`}>{shot(`${product.name} preview`)}</div>
+        {shot(`Screenshot of ${product.name}`)}
         {glitch &&
           [
             { x: -14, tint: 'bg-[#ff2d55]' },
@@ -35,13 +50,6 @@ function Screen({ product, glitch }: { product: Product; glitch: boolean }) {
               <div className={`absolute inset-0 mix-blend-multiply ${tint}`} />
             </motion.div>
           ))}
-        {product.locked && (
-          <div aria-hidden className="absolute inset-0 grid place-items-center">
-            <span className="grid h-16 w-16 place-items-center rounded-full border border-pale/50 bg-night">
-              <Lock size={26} />
-            </span>
-          </div>
-        )}
       </div>
     </div>
   )
@@ -51,6 +59,13 @@ export default function Products() {
   const [active, setActive] = useState(0)
   const [switched, setSwitched] = useState(false)
   const reduced = useReduced()
+  const section = useRef<HTMLElement>(null)
+  const near = useInView(section, { once: true, margin: '600px' })
+
+  // Load every screenshot early, so switching tabs never shows an empty frame.
+  useEffect(() => {
+    if (near) products.items.forEach((p) => p.image && (new Image().src = p.image))
+  }, [near])
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const product = products.items[active]
 
@@ -76,7 +91,7 @@ export default function Products() {
   const external = product.link?.href.startsWith('http')
 
   return (
-    <section id="products" className="overflow-hidden py-16 sm:py-28">
+    <section ref={section} id="products" className="overflow-hidden py-16 sm:py-28">
       <div className="wrap">
         <Reveal>
           <div
