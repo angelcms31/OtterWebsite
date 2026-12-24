@@ -2,7 +2,7 @@
 
 const asset = (path: string) => `/assets/${path}`
 
-/** Facebook group, used in the team, contact and footer sections. */
+/** Facebook group, used in the contact and footer sections. */
 const communityUrl = 'https://www.facebook.com/groups/28520764287545404/'
 
 export const brand = {
@@ -78,18 +78,14 @@ export type Officer = {
   leads: string
   track?: string
   photo: string
+  /** Profile links. An icon only shows once its link is filled in. */
+  links: { Facebook: string; LinkedIn: string; GitHub: string }
 }
 
 export const team = {
   title: 'Meet the otters',
   panelLabel: 'CHARACTER SELECT',
   defaultId: 'railey',
-  join: {
-    title: '+ YOUR SPOT',
-    text: 'Join the otters',
-    community: { label: 'Join Otter Community', href: communityUrl },
-    contact: 'Contact us',
-  },
   officers: [
     {
       id: 'lea',
@@ -98,7 +94,12 @@ export const team = {
       role: 'Head of Creatives',
       leads: 'Leads UI/UX, visual identity and design assets.',
       track: 'Creatives',
-      photo: asset('team/lea.png'),
+      photo: asset('team/lea.webp'),
+      links: {
+        Facebook: 'https://www.facebook.com/leahrose.clutario',
+        LinkedIn: 'https://www.linkedin.com/in/lea-rose-clutario-b730a6312',
+        GitHub: 'https://github.com/Leasweet16',
+      },
     },
     {
       id: 'angel',
@@ -107,7 +108,12 @@ export const team = {
       role: 'Chief Operating Officer',
       leads: 'Oversees day-to-day operations, project delivery, program operations and documentation.',
       track: 'Ops/Marketing',
-      photo: asset('team/angel.png'),
+      photo: asset('team/angel.webp'),
+      links: {
+        Facebook: 'https://www.facebook.com/angelcams.31',
+        LinkedIn: 'https://www.linkedin.com/in/angel-lyn-camus-76743a32b',
+        GitHub: 'https://github.com/angelcms31',
+      },
     },
     {
       id: 'railey',
@@ -116,7 +122,12 @@ export const team = {
       role: 'Chief Executive Officer',
       founder: true,
       leads: 'Leads overall direction, strategy and partnerships.',
-      photo: asset('team/railey.png'),
+      photo: asset('team/railey.webp'),
+      links: {
+        Facebook: 'https://www.facebook.com/raileymiguel.frias',
+        LinkedIn: 'https://www.linkedin.com/in/railey-miguel-frias-22927336a',
+        GitHub: 'https://github.com/RaileyFrias',
+      },
     },
     {
       id: 'christian',
@@ -126,7 +137,12 @@ export const team = {
       founder: true,
       leads: 'Leads product engineering and the technical direction of Otter Digitals, Ottermart and Otter Org.',
       track: 'Tech',
-      photo: asset('team/christian.png'),
+      photo: asset('team/christian.webp'),
+      links: {
+        Facebook: '',
+        LinkedIn: 'https://www.linkedin.com/in/christian-andrei-santiago-csswb-807198317',
+        GitHub: 'https://github.com/Chan2124',
+      },
     },
     {
       id: 'shawn',
@@ -136,7 +152,12 @@ export const team = {
       founder: true,
       leads: 'Leads branding, social media and user growth.',
       track: 'Ops/Marketing',
-      photo: asset('team/shawn.png'),
+      photo: asset('team/shawn.webp'),
+      links: {
+        Facebook: 'https://www.facebook.com/g.zakirobbb',
+        LinkedIn: 'https://www.linkedin.com/in/shawn-kieffer-goyena-csswb-574866275',
+        GitHub: 'https://github.com/skeg-16',
+      },
     },
     {
       id: 'luis',
@@ -145,7 +166,12 @@ export const team = {
       role: 'Head of Engineering',
       leads: 'Leads server-side development, databases and APIs.',
       track: 'Tech',
-      photo: asset('team/luis.png'),
+      photo: asset('team/luis.webp'),
+      links: {
+        Facebook: 'https://www.facebook.com/bluecolored.paper',
+        LinkedIn: 'https://www.linkedin.com/in/luiscapiral',
+        GitHub: 'https://github.com/ruicchi',
+      },
     },
   ] as Officer[],
 }
@@ -157,6 +183,7 @@ export type Product = {
   locked?: boolean
   description: string
   callouts: string[]
+  /** Leave empty while there is no screenshot: the frame shows a "coming soon" screen. */
   image: string
   link?: { label: string; href: string }
 }
@@ -174,7 +201,7 @@ export const products = {
         'Files never leave your device: processed in your browser, never uploaded',
         'No account. No payment.',
       ],
-      image: asset('products/otter-digitals.png'),
+      image: asset('products/otter-digitals.webp'),
       link: { label: 'Try it', href: 'https://otter-digitals.vercel.app' },
     },
     {
@@ -183,17 +210,8 @@ export const products = {
       status: 'LIVE since July 2026',
       description: 'A marketplace where verified PLM students buy, sell and chat.',
       callouts: ['Verified students only', 'Built-in meet-up safety features', '120+ registered students'],
-      image: asset('products/ottermart.png'),
+      image: asset('products/ottermart.webp'),
       link: { label: 'Try it', href: 'https://ottermart.org' },
-    },
-    {
-      id: 'otter-org',
-      name: 'Otter Org',
-      status: 'IN DEVELOPMENT',
-      locked: true,
-      description: 'A student organization marketplace and audit-management platform.',
-      callouts: ['Sell org merchandise', 'Manage records and audits in one place', 'Coming soon'],
-      image: asset('products/otter-org.png'),
     },
     {
       id: 'camp',
@@ -205,8 +223,17 @@ export const products = {
         'Dive: Weeks 3–4, teams pick Tech, Creatives or Ops/Marketing and solve a campus problem with an OSS mentor',
         'Surface: Demo Day pitch to a panel',
       ],
-      image: asset('camp/arcade-run-logo.png'),
+      image: asset('camp/arcade-run.webp'),
       link: { label: 'See the recap', href: '#otter-camp' },
+    },
+    {
+      id: 'otter-org',
+      name: 'Otter Org',
+      status: 'COMING SOON',
+      locked: true,
+      description: 'A student organization marketplace and audit-management platform.',
+      callouts: ['Sell org merchandise', 'Manage records and audits in one place'],
+      image: '',
     },
   ] as Product[],
 }
@@ -266,7 +293,7 @@ export const values = {
 
 export const camp = {
   title: 'Otter Camp Season 1: Arcade Run',
-  logo: asset('camp/arcade-run-logo.png'),
+  logo: asset('camp/arcade-run.webp'),
   line: '16 Raftmates · 5 squads · Demo Day, December 17, 2026.',
   stages: ['FLOAT', 'DIVE', 'SURFACE'],
   photos: [
@@ -292,6 +319,10 @@ export const contact = {
   yes: 'YES',
   copy: "Have an idea or a project? Let's build it — like no otter.",
   submit: 'Insert coin',
+  messenger: { label: 'Message our page', href: 'https://m.me/61589876264556' },
+  /** Number with country code, like +639171234567. The Viber button stays hidden while this is empty. */
+  viber: { label: 'Chat on Viber', number: '' },
+  emailLabel: 'Email us',
   email: 'otterdigitals@gmail.com',
   socials: [
     { platform: 'Facebook', handle: 'Otter Software Systems', href: 'https://www.facebook.com/profile.php?id=61589876264556' },
@@ -299,6 +330,7 @@ export const contact = {
     { platform: 'Instagram', handle: '@otter.software', href: 'https://www.instagram.com/otter.software/' },
     { platform: 'TikTok', handle: '@otterdigitals', href: 'https://www.tiktok.com/@otterdigitals' },
     { platform: 'LinkedIn', handle: 'Otter Software Systems', href: 'https://www.linkedin.com/company/otter-software-system/' },
+    { platform: 'GitHub', handle: 'Otter Software Systems', href: 'https://github.com/Otter-Software-Systems' },
   ],
 }
 

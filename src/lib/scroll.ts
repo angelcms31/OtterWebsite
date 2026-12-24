@@ -12,13 +12,6 @@ export function startSmoothScroll() {
   }
 }
 
-export function scrollToId(id: string) {
-  const el = document.getElementById(id)
-  if (!el) return
-  if (lenis) lenis.scrollTo(el)
-  else el.scrollIntoView()
-}
-
 export function lockScroll(locked: boolean) {
   if (locked) lenis?.stop()
   else lenis?.start()

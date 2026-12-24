@@ -1,17 +1,15 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { animate, motion, useInView, useMotionValue, useTransform, type MotionValue } from 'motion/react'
-import { Plus } from 'lucide-react'
 import { team, type Officer } from '../content'
-import { scrollToId } from '../lib/scroll'
 import { useMediaQuery, useReduced } from '../lib/useMediaQuery'
 import Asset from './Asset'
 import Callout from './Callout'
 import { LogoMark } from './Logo'
 import Reveal from './Reveal'
+import SocialLinks from './SocialLinks'
 import Tilt from './Tilt'
 
-const COUNT = team.officers.length + 1
-const JOIN = COUNT - 1
+const COUNT = team.officers.length
 const AUTOPLAY_MS = 3800
 /** Longer pause after someone picks a card, so they have time to read. */
 const AFTER_PICK_MS = 10000
@@ -22,7 +20,7 @@ const around = (n: number) => mod(n + COUNT / 2) - COUNT / 2
 
 type CardProps = {
   index: number
-  officer?: Officer
+  officer: Officer
   position: MotionValue<number>
   /** 0 = stacked like a deck, 1 = fully dealt out. */
   spread: MotionValue<number>
@@ -71,33 +69,21 @@ function Card({ index, officer, position, spread, spacing, selected, onPick }: C
           <button
             type="button"
             onClick={(e) => onPick(e.detail === 0)}
-            aria-pressed={officer ? on : undefined}
+            aria-pressed={on}
             tabIndex={hidden ? -1 : 0}
-            className={`relative flex h-full w-full flex-col overflow-hidden rounded-2xl border text-left [backface-visibility:hidden] ${
-              officer ? 'bg-navy' : 'items-center justify-center border-2 border-dashed border-pale/60 bg-deep text-center'
-            } ${on ? 'border-glow shadow-glow-lg' : officer ? 'border-pale/25' : ''}`}
+            className={`relative flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-navy text-left [backface-visibility:hidden] ${
+              on ? 'border-glow shadow-glow-lg' : 'border-pale/25'
+            }`}
           >
-            {officer ? (
-              <>
-                <Asset src={officer.photo} alt="" label={`${officer.short} photo`} className="w-full flex-1 !rounded-none" />
-                <span className="block w-full bg-night/85 px-4 py-3">
-                  <span className="flex items-baseline justify-between gap-2">
-                    <span className="font-display text-xl font-bold leading-tight">{officer.short}</span>
-                    {officer.founder && <span className="text-xs font-medium text-ice">Founder</span>}
-                  </span>
-                  <span className="block text-xs text-pale">{officer.role}</span>
-                </span>
-              </>
-            ) : (
-              <>
-                <Plus aria-hidden size={30} />
-                <span className="arcade mt-4">{team.join.title}</span>
-                <span className="mt-2 text-sm text-pale">{team.join.text}</span>
-              </>
-            )}
-            {officer && (
-              <span aria-hidden className={`absolute inset-0 bg-night transition-opacity duration-300 ${on ? 'opacity-0' : 'opacity-20'}`} />
-            )}
+            <Asset src={officer.photo} alt="" label={`${officer.short} photo`} className="w-full flex-1 !rounded-none [&_img]:object-top" />
+            <span className="block w-full bg-night/85 px-4 py-3">
+              <span className="flex items-baseline justify-between gap-2">
+                <span className="font-display text-xl font-bold leading-tight">{officer.short}</span>
+                {officer.founder && <span className="text-xs font-medium text-ice">Founder</span>}
+              </span>
+              <span className="block text-xs text-pale">{officer.role}</span>
+            </span>
+            <span aria-hidden className={`absolute inset-0 bg-night transition-opacity duration-300 ${on ? 'opacity-0' : 'opacity-20'}`} />
             {on && !reduced && (
               <motion.span
                 aria-hidden
@@ -195,29 +181,35 @@ function RisingName({ name }: { name: string }) {
 
 function Profile({ officer, on }: { officer: Officer; on: boolean }) {
   const reduced = useReduced()
+  const links = Object.entries(officer.links)
+    .filter(([, href]) => href)
+    .map(([platform, href]) => ({ platform, href, label: `${officer.short} on ${platform}` }))
   return (
     <>
       <h3 className="mt-4 text-center font-display text-[clamp(1.9rem,4.4vw,3.5rem)] font-bold leading-none">
         <RisingName key={String(on)} name={officer.name} />
       </h3>
       <div className="mt-7 grid items-center gap-4 lg:grid-cols-[1fr_300px_1fr] lg:gap-3">
-        <motion.div
-          className="relative mx-auto h-[240px] w-[192px] sm:h-[300px] sm:w-[240px] overflow-hidden rounded-2xl lg:order-2 lg:h-[350px] lg:w-[290px]"
-          initial={false}
-          animate={on ? { y: 0, scale: 1 } : { y: 40, scale: 0.92 }}
-          transition={{ type: 'spring', stiffness: 170, damping: 18 }}
-        >
-          <Asset src={officer.photo} alt={`Portrait of ${officer.name}`} className="h-full w-full" />
-          {on && !reduced && (
-            <motion.span
-              aria-hidden
-              className="absolute inset-x-0 top-0 h-full border-b-2 border-ice bg-gradient-to-t from-glow/50 to-transparent to-40%"
-              initial={{ y: '-100%' }}
-              animate={{ y: '102%' }}
-              transition={{ duration: 0.9, delay: 0.15, ease: 'easeInOut' }}
-            />
-          )}
-        </motion.div>
+        <div className="lg:order-2">
+          <motion.div
+            className="relative mx-auto h-[240px] w-[192px] sm:h-[300px] sm:w-[240px] overflow-hidden rounded-2xl lg:h-[350px] lg:w-[290px]"
+            initial={false}
+            animate={on ? { y: 0, scale: 1 } : { y: 40, scale: 0.92 }}
+            transition={{ type: 'spring', stiffness: 170, damping: 18 }}
+          >
+            <Asset src={officer.photo} alt={`Portrait of ${officer.name}`} className="h-full w-full [&_img]:object-top" />
+            {on && !reduced && (
+              <motion.span
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-full border-b-2 border-ice bg-gradient-to-t from-glow/50 to-transparent to-40%"
+                initial={{ y: '-100%' }}
+                animate={{ y: '102%' }}
+                transition={{ duration: 0.9, delay: 0.15, ease: 'easeInOut' }}
+              />
+            )}
+          </motion.div>
+          {links.length > 0 && <SocialLinks links={links} align="center" className="mt-4" />}
+        </div>
         {/* The key remounts the callouts so their lines redraw on each selection. */}
         <div key={`role-${on}`} className="lg:order-1">
           <Callout side="left" index={0} label="Role">
@@ -239,23 +231,7 @@ function Profile({ officer, on }: { officer: Officer; on: boolean }) {
   )
 }
 
-function Join() {
-  return (
-    <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-      <h3 className="title">{team.join.text}</h3>
-      <div className="mt-7 flex flex-wrap justify-center gap-3">
-        <a href={team.join.community.href} target="_blank" rel="noreferrer" className="btn-white">
-          {team.join.community.label}
-        </a>
-        <a href="#contact" className="btn-outline">
-          {team.join.contact}
-        </a>
-      </div>
-    </div>
-  )
-}
-
-const nameAt = (i: number) => team.officers[mod(i)]?.short ?? team.join.text
+const nameAt = (i: number) => team.officers[mod(i)].short
 
 /**
  * Invisible strip along one side of the carousel. Only the side under the mouse lights up,
@@ -345,7 +321,6 @@ export default function Team() {
     // Ignore the click a mouse drag ends with, but never a key press.
     if (dragged.current && !fromKeyboard) return
     choose(target.current + around(i - selected))
-    if (i === JOIN) scrollToId('contact')
   }
 
   return (
@@ -381,11 +356,11 @@ export default function Team() {
           >
             <Platform />
             {!reduced && <Burst key={selected} />}
-            {Array.from({ length: COUNT }, (_, i) => (
+            {team.officers.map((officer, i) => (
               <Card
-                key={i}
+                key={officer.id}
                 index={i}
-                officer={team.officers[i]}
+                officer={officer}
                 position={position}
                 spread={spread}
                 spacing={spacing}
@@ -404,12 +379,11 @@ export default function Team() {
             <p className="arcade relative text-center text-pale">{team.panelLabel}</p>
             {/* All profiles share one grid cell, so the panel height never jumps. */}
             <div className="relative grid">
-              {Array.from({ length: COUNT }, (_, i) => {
-                const officer = team.officers[i]
+              {team.officers.map((officer, i) => {
                 const on = i === selected
                 return (
                   <motion.div
-                    key={i}
+                    key={officer.id}
                     data-profile={on ? 'active' : undefined}
                     inert={!on}
                     className="min-w-0 [grid-area:1/1]"
@@ -417,7 +391,7 @@ export default function Team() {
                     animate={on ? { opacity: 1, visibility: 'visible' } : { opacity: 0, transitionEnd: { visibility: 'hidden' } }}
                     transition={{ duration: 0.25 }}
                   >
-                    {officer ? <Profile officer={officer} on={on} /> : <Join />}
+                    <Profile officer={officer} on={on} />
                   </motion.div>
                 )
               })}

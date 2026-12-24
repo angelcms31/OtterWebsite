@@ -8,7 +8,7 @@
     @apply bg-night font-body text-white antialiased;
     overflow-x: clip;
   }
-  ::selection { background: #1e4bd2; color: #fff; }
+  ::selection { background: theme('colors.royal'); color: #fff; }
   :focus-visible { outline: 2px solid #9eeaff; outline-offset: 4px; }
   section[id] { scroll-margin-top: 72px; }
 }
@@ -50,4 +50,61 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
   .btn, .btn:hover, .btn:active { transform: none; }
+  .social-links :is(a, .social-address) { transition: none !important; }
+}
+
+/* Icon links that stretch to show their address. Phones have no hover, so they stay plain icons. */
+.social-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.social-links[data-align='center'] { justify-content: center; }
+.social-links a {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 1px solid theme('colors.pale / 30%');
+  border-radius: 24px;
+  background: theme('colors.night');
+  color: #fff;
+}
+.social-address {
+  position: absolute;
+  top: 0;
+  left: 46px;
+  padding: 0 20px 0 2px;
+  line-height: 46px;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+@media (hover: hover) and (min-width: 640px) {
+  /* Every icon keeps a fixed slot, so the row never jumps while one of them is open. */
+  .social-links { --row: calc(var(--n) * 60px - 12px); position: relative; display: block; width: var(--row); height: 48px; }
+  .social-links[data-align='center'] { margin-inline: auto; }
+  .social-links a {
+    /* Open, the button always reaches past its own slot, so it never slides out from under the mouse. */
+    --open: max(48px + var(--address, 0px), var(--i) * 60px + 48px);
+    position: absolute;
+    top: 0;
+    z-index: 0;
+    left: calc(var(--i) * 60px);
+    /* Closing: the button shrinks back first, then the other icons return. */
+    transition: left 0.4s, width 0.4s, background-color 0.4s, border-color 0.4s, opacity 0.25s 0.15s, z-index 0s 0.4s;
+    transition-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .social-links[data-align='center'] a { --open: max(48px + var(--address, 0px), var(--row)); }
+  .social-links a:is(:hover, :focus-visible) {
+    z-index: 1;
+    left: 0;
+    width: var(--open);
+    border-color: theme('colors.glow');
+    background: theme('colors.royal');
+    transition-duration: 0.5s, 0.5s, 0.3s, 0.3s, 0.15s, 0s;
+    transition-delay: 0s;
+  }
+  .social-links[data-align='center'] a:is(:hover, :focus-visible) { left: calc((var(--row) - var(--open)) / 2); }
+  .social-links:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) { opacity: 0; transition-duration: 0.4s, 0.4s, 0.4s, 0.4s, 0.15s, 0s; transition-delay: 0s; }
+  .social-address { transform: translateX(-10px); transition: opacity 0.15s, transform 0.4s; }
+  .social-links a:is(:hover, :focus-visible) .social-address { transform: none; opacity: 1; transition: opacity 0.3s 0.1s, transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
 }
