@@ -97,7 +97,7 @@ export default function Camp() {
   return (
     <section id="otter-camp" className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_0%,rgba(30,75,210,.5),transparent_55%)] py-16 sm:py-28">
       <Reveal className="wrap flex flex-col items-center text-center">
-        <Asset src={camp.logo} alt="Arcade Run logo" fit="contain" className="h-44 w-72 rounded-2xl" />
+        <Asset src={camp.logo} alt="Otter Camp Arcade Run title screen" className="aspect-[1.72] w-full max-w-[620px] rounded-2xl shadow-glow-lg" />
         <h2 className="mt-7 font-display text-[clamp(2rem,4.4vw,3.6rem)] font-bold leading-[1.05]">{camp.title}</h2>
         <p className="mt-3 text-lg text-pale">{camp.line}</p>
       </Reveal>
