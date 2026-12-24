@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { nav } from '../content'
 import Logo from './Logo'
 
-function useActiveSection() {
+function useActiveSection(complete: boolean) {
   const [active, setActive] = useState('home')
   useEffect(() => {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)), {
@@ -15,15 +15,16 @@ function useActiveSection() {
       if (el) io.observe(el)
     })
     return () => io.disconnect()
-  }, [])
+  }, [complete])
   return active
 }
 
-export default function Navbar() {
+/** `complete` turns true once every section is on the page. */
+export default function Navbar({ complete }: { complete: boolean }) {
   const { scrollY } = useScroll()
   const [solid, setSolid] = useState(() => window.scrollY > 40)
   const [open, setOpen] = useState(false)
-  const active = useActiveSection()
+  const active = useActiveSection(complete)
   useMotionValueEvent(scrollY, 'change', (y) => setSolid(y > 40))
 
   useEffect(() => {
@@ -37,7 +38,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         aria-hidden
-        className={`absolute inset-0 border-b border-pale/15 bg-night/75 backdrop-blur-lg transition-opacity duration-300 ${solid || open ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute inset-0 border-b border-pale/15 nav-glass transition-opacity duration-300 ${solid || open ? 'opacity-100' : 'opacity-0'}`}
       />
       <nav aria-label="Main" className="relative mx-auto flex h-[72px] max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8">
         <a href="#home" className="shrink-0 rounded-lg py-1">
