@@ -3,7 +3,12 @@
 @tailwind utilities;
 
 @layer base {
-  html { background: #0a1330; color-scheme: dark; }
+  html {
+    --glow: 0 0 40px -6px rgba(61,109,255,.65);
+    --glow-lg: 0 0 90px -10px rgba(61,109,255,.75);
+    background: #0a1330;
+    color-scheme: dark;
+  }
   body {
     @apply bg-night font-body text-white antialiased;
     overflow-x: clip;
@@ -23,6 +28,7 @@
   .btn-deep { @apply btn border border-glow/60 bg-navy text-white shadow-glow; }
   .btn-outline { @apply btn border border-pale/45 text-white; }
   .field { @apply w-full rounded-xl border border-pale/35 bg-night/80 px-4 py-3 text-base text-white; }
+  .nav-glass { @apply bg-night/75 backdrop-blur-lg; }
   .no-bar { scrollbar-width: none; }
   .no-bar::-webkit-scrollbar { display: none; }
 }
@@ -46,6 +52,27 @@
 @keyframes float { 50% { transform: translateY(-9px) } }
 @keyframes breathe { 50% { opacity: .5; transform: scale(1.08) } }
 @keyframes cue { 50% { transform: translateY(6px) } }
+
+/* Set by Sections.tsx on every section that is off screen. */
+[data-offscreen] :is(.blink, .glide, .float, .breathe, .bounce-cue) { animation-play-state: paused; }
+
+/* Lighter effects for phones and tablets: no live blur, smaller glows. Keep in step with useLite. */
+@media (max-width: 767px), (hover: none) {
+  html { --glow: 0 0 18px -4px rgba(61,109,255,.6); --glow-lg: 0 0 32px -6px rgba(61,109,255,.7); }
+  .nav-glass { background: rgba(10,19,48,.96); backdrop-filter: none; }
+  .cone-wrap { filter: none; }
+  /* The same soft beam, drawn once as a gradient instead of being blurred. */
+  .cone {
+    clip-path: none;
+    background:
+      linear-gradient(to bottom, #0a1330 8%, rgba(10,19,48,0) 100%),
+      conic-gradient(from -34deg at 50% 128%, transparent 0deg, rgba(61,109,255,.62) 24deg 44deg, transparent 68deg);
+  }
+  .glide { animation: none; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference), (hover: none) and (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }

@@ -13,3 +13,6 @@ export function useMediaQuery(query: string) {
 }
 
 export const useReduced = () => useMediaQuery('(prefers-reduced-motion: reduce)')
+
+/** Phones and tablets, where heavy effects are swapped for lighter ones. Keep in step with index.css. */
+export const useLite = () => useMediaQuery('(max-width: 767px), (hover: none)')

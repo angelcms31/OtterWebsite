@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { animate, motion, useInView, useMotionValue, useTransform, type MotionValue } from 'motion/react'
 import { team, type Officer } from '../content'
-import { useMediaQuery, useReduced } from '../lib/useMediaQuery'
+import { useLite, useMediaQuery, useReduced } from '../lib/useMediaQuery'
 import Asset from './Asset'
 import Callout from './Callout'
 import { LogoMark } from './Logo'
@@ -44,6 +44,7 @@ function Card({ index, officer, position, spread, spacing, selected, onPick }: C
   const on = index === selected
   const hidden = Math.abs(around(index - selected)) > 2
   const reduced = useReduced()
+  const lite = useLite()
   const spin = useMotionValue(0)
   const wasOn = useRef(on)
 
@@ -51,13 +52,13 @@ function Card({ index, officer, position, spread, spacing, selected, onPick }: C
   useEffect(() => {
     const arrived = on && !wasOn.current
     wasOn.current = on
-    if (!arrived || reduced) return
+    if (!arrived || reduced || lite) return
     const flip = animate(spin, [-360, 0], { duration: 0.95, ease: [0.2, 0.7, 0.2, 1] })
     return () => {
       flip.stop()
       spin.set(0)
     }
-  }, [on, reduced, spin])
+  }, [on, reduced, lite, spin])
 
   return (
     <motion.div
@@ -84,7 +85,7 @@ function Card({ index, officer, position, spread, spacing, selected, onPick }: C
               <span className="block text-xs text-pale">{officer.role}</span>
             </span>
             <span aria-hidden className={`absolute inset-0 bg-night transition-opacity duration-300 ${on ? 'opacity-0' : 'opacity-20'}`} />
-            {on && !reduced && (
+            {on && !reduced && !lite && (
               <motion.span
                 aria-hidden
                 className="absolute -inset-y-10 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent"
@@ -181,13 +182,14 @@ function RisingName({ name }: { name: string }) {
 
 function Profile({ officer, on }: { officer: Officer; on: boolean }) {
   const reduced = useReduced()
+  const lite = useLite()
   const links = Object.entries(officer.links)
     .filter(([, href]) => href)
     .map(([platform, href]) => ({ platform, href, label: `${officer.short} on ${platform}` }))
   return (
     <>
       <h3 className="mt-4 text-center font-display text-[clamp(1.9rem,4.4vw,3.5rem)] font-bold leading-none">
-        <RisingName key={String(on)} name={officer.name} />
+        {lite ? officer.name : <RisingName key={String(on)} name={officer.name} />}
       </h3>
       <div className="mt-7 grid items-center gap-4 lg:grid-cols-[1fr_300px_1fr] lg:gap-3">
         <div className="lg:order-2">
@@ -278,6 +280,7 @@ export default function Team() {
   const [wait, setWait] = useState(AUTOPLAY_MS)
   const [resting, setResting] = useState(false)
   const reduced = useReduced()
+  const lite = useLite()
   const spacing = useMediaQuery('(min-width: 768px)') ? 235 : 165
   const stage = useRef<HTMLDivElement>(null)
   const visible = useInView(stage, { amount: 0.5 })
@@ -355,7 +358,7 @@ export default function Team() {
             }}
           >
             <Platform />
-            {!reduced && <Burst key={selected} />}
+            {!reduced && !lite && <Burst key={selected} />}
             {team.officers.map((officer, i) => (
               <Card
                 key={officer.id}

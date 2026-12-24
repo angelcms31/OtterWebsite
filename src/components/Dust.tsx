@@ -11,7 +11,8 @@ export default function Dust({ className }: { className?: string }) {
     let h = 0
     let frame = 0
     let last = 0
-    const dots = Array.from({ length: window.innerWidth < 768 ? 32 : 70 }, () => ({
+    const lite = window.matchMedia('(max-width: 767px), (hover: none)').matches
+    const dots = Array.from({ length: lite ? 22 : 70 }, () => ({
       x: Math.random(),
       y: Math.random(),
       r: 0.6 + Math.random() * 1.6,
@@ -20,7 +21,7 @@ export default function Dust({ className }: { className?: string }) {
     }))
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio, 2)
+      const dpr = lite ? 1 : Math.min(window.devicePixelRatio, 2)
       w = canvas.clientWidth
       h = canvas.clientHeight
       canvas.width = w * dpr
@@ -28,6 +29,8 @@ export default function Dust({ className }: { className?: string }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
     const draw = (t: number) => {
+      frame = requestAnimationFrame(draw)
+      if (lite && t - last < 30) return // About 30 frames a second is plenty for slow dust.
       const dt = Math.min((t - last) / 1000, 0.05)
       last = t
       ctx.clearRect(0, 0, w, h)
@@ -43,7 +46,6 @@ export default function Dust({ className }: { className?: string }) {
         ctx.arc(x * w, d.y * h, d.r, 0, Math.PI * 2)
         ctx.fill()
       }
-      frame = requestAnimationFrame(draw)
     }
 
     const ro = new ResizeObserver(resize)

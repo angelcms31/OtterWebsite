@@ -19,8 +19,8 @@ export default {
         arcade: ['"Press Start 2P"', 'monospace'],
       },
       boxShadow: {
-        glow: '0 0 40px -6px rgba(61,109,255,.65)',
-        'glow-lg': '0 0 90px -10px rgba(61,109,255,.75)',
+        glow: 'var(--glow)',
+        'glow-lg': 'var(--glow-lg)',
       },
     },
   },

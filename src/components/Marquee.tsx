@@ -28,7 +28,7 @@ export default function Marquee({ words, direction = 1 }: Props) {
   return (
     <div ref={ref} className="overflow-hidden border-y border-pale/15 bg-royal py-4">
       <p className="sr-only">{words.join(', ')}</p>
-      <motion.div aria-hidden style={{ x }} className="flex w-max">
+      <motion.div aria-hidden style={{ x }} className="flex w-max will-change-transform">
         {[0, 1, 2, 3].map((n) => (
           <div key={n} className="flex shrink-0">
             {copy.map((word, i) => (

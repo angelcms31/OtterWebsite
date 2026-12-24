@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { FileLock2, GraduationCap, ShieldCheck, Wrench } from 'lucide-react'
 import { powerUps } from '../content'
-import { useReduced } from '../lib/useMediaQuery'
+import { useLite, useReduced } from '../lib/useMediaQuery'
 import Reveal, { inView } from './Reveal'
 
 const icons = { privacy: FileLock2, access: Wrench, safety: ShieldCheck, skills: GraduationCap }
@@ -25,6 +25,7 @@ function Burst({ delay }: { delay: number }) {
 
 export default function PowerUps() {
   const reduced = useReduced()
+  const lite = useLite()
   return (
     <section id="why" className="bg-gradient-to-b from-night to-deep py-16 sm:py-28">
       <div className="wrap">
@@ -45,7 +46,7 @@ export default function PowerUps() {
                 transition={{ type: 'spring', stiffness: 130, damping: 15, delay: i * 0.09 }}
               >
                 <div className="relative h-14 w-14 shrink-0">
-                  {!reduced && <Burst delay={0.35 + i * 0.09} />}
+                  {!reduced && !lite && <Burst delay={0.35 + i * 0.09} />}
                   <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-royal shadow-glow">
                     <Icon aria-hidden size={26} />
                   </span>

@@ -32,7 +32,7 @@ function Countdown() {
     <span ref={ref} aria-hidden className="inline-block w-[1em] font-arcade text-4xl text-white">
       <motion.span
         key={n}
-        className="inline-block"
+        className="inline-block will-change-transform"
         initial={{ scale: 1.35, opacity: 0.4 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.3 }}
