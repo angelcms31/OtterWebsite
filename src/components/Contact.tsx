@@ -4,8 +4,18 @@ import { contact } from '../content'
 import { useReduced } from '../lib/useMediaQuery'
 import Reveal from './Reveal'
 import SocialIcon from './SocialIcon'
+import SocialLinks from './SocialLinks'
 
-const channels = [{ platform: 'Email', handle: contact.email, href: `mailto:${contact.email}` }, ...contact.socials]
+const viberNumber = contact.viber.number.replace(/[^\d+]/g, '')
+/** Direct ways to reach the team, shown as buttons above the social icons. */
+const services = [
+  { platform: 'Messenger', label: contact.messenger.label, href: contact.messenger.href },
+  ...(viberNumber
+    ? [{ platform: 'Viber', label: contact.viber.label, href: `viber://chat?number=${encodeURIComponent(viberNumber)}` }]
+    : []),
+  { platform: 'Email', label: contact.emailLabel, href: `mailto:${contact.email}` },
+]
+const socials = contact.socials.map((s) => ({ ...s, label: `${s.platform}: ${s.handle}` }))
 const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined
 
 function Countdown() {
@@ -81,26 +91,21 @@ export default function Contact() {
             <Countdown />
           </p>
           <p className="mt-7 max-w-[36ch] text-xl leading-relaxed">{contact.copy}</p>
-          <ul className="mt-8 flex flex-wrap gap-3 max-[359px]:max-w-[180px]">
-            {channels.map(({ platform, handle, href }) => (
-              <li key={platform} className="group relative">
+          <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            {services.map(({ platform, label, href }) => (
+              <li key={platform}>
                 <a
                   href={href}
-                  {...(platform !== 'Email' && { target: '_blank', rel: 'noreferrer' })}
-                  aria-label={`${platform}: ${handle}`}
-                  className="peer grid h-12 w-12 place-items-center rounded-full border border-pale/30 bg-night/50 text-white transition-transform duration-200 hover:-translate-y-1 hover:border-glow hover:bg-royal"
+                  {...(platform === 'Messenger' && { target: '_blank', rel: 'noreferrer' })}
+                  className={`${platform === 'Messenger' ? 'btn-white' : 'btn-outline'} w-full gap-3 sm:w-auto`}
                 >
                   <SocialIcon platform={platform} />
+                  {label}
                 </a>
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-xs text-pale opacity-0 transition-opacity duration-200 group-hover:opacity-100 peer-focus-visible:opacity-100"
-                >
-                  {platform}
-                </span>
               </li>
             ))}
           </ul>
+          <SocialLinks links={socials} className="mt-6 max-[359px]:max-w-[180px]" />
         </Reveal>
 
         <Reveal index={1}>
