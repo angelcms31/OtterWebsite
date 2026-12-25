@@ -297,11 +297,11 @@ export const camp = {
   line: '16 Raftmates · 5 squads · Demo Day, December 17, 2026.',
   stages: ['FLOAT', 'DIVE', 'SURFACE'],
   photos: [
-    { src: asset('camp/dive-session.jpg'), caption: 'Dive session' },
-    { src: asset('camp/weekly-huddle.jpg'), caption: 'Weekly huddle' },
-    { src: asset('camp/surface-day-1.jpg'), caption: 'Surface Day, photo 1' },
-    { src: asset('camp/surface-day-2.jpg'), caption: 'Surface Day, photo 2' },
-    { src: asset('camp/surface-day-3.jpg'), caption: 'Surface Day, photo 3' },
+    { src: asset('camp/dive-session.webp'), caption: 'Dive session' },
+    { src: asset('camp/weekly-huddle.webp'), caption: 'Weekly huddle' },
+    { src: asset('camp/surface-day-1.webp'), caption: 'Surface Day group photo' },
+    { src: asset('camp/surface-day-2.webp'), caption: 'The OSS team on Surface Day' },
+    { src: asset('camp/surface-day-3.webp'), caption: 'Live demo on Surface Day' },
   ],
 }
 
