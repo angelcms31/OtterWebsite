@@ -321,7 +321,7 @@ export const contact = {
   submit: 'Send message',
   messenger: { label: 'Message our page', href: 'https://m.me/61589876264556' },
   /** Number with country code, like +639171234567. The Viber button stays hidden while this is empty. */
-  viber: { label: 'Chat on Viber', number: '' },
+  viber: { label: 'Chat on Viber', number: '+639915152060' },
   emailLabel: 'Email us',
   email: 'otterdigitals@gmail.com',
   socials: [
