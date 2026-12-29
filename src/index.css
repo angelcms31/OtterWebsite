@@ -23,10 +23,10 @@
   .title { @apply font-display text-[clamp(2.4rem,5.6vw,4.75rem)] font-bold leading-[1.02] tracking-tight; text-wrap: balance; }
   .arcade { @apply font-arcade text-[11px] leading-relaxed tracking-wide; }
   .glass { @apply rounded-2xl border border-pale/15 bg-deep/70; box-shadow: inset 0 1px 0 rgba(207,224,255,.12); }
-  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0.5; }
-  .btn-white { @apply btn bg-white text-night; }
-  .btn-deep { @apply btn border border-glow/60 bg-navy text-white shadow-glow; }
-  .btn-outline { @apply btn border border-pale/45 text-white; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-colors duration-150; }
+  .btn-white { @apply btn bg-white text-night hover:bg-royal hover:text-white; }
+  .btn-deep { @apply btn border border-glow/60 bg-navy text-white shadow-glow hover:border-ice hover:bg-ice hover:text-night; }
+  .btn-outline { @apply btn border border-pale/45 text-white hover:border-ice hover:bg-ice hover:text-night; }
   .field { @apply w-full rounded-xl border border-pale/35 bg-night/80 px-4 py-3 text-base text-white; }
   .nav-glass { @apply bg-night/75 backdrop-blur-lg; }
   .no-bar { scrollbar-width: none; }
@@ -76,7 +76,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
-  .btn, .btn:hover, .btn:active { transform: none; }
   .social-links :is(a, .social-address) { transition: none !important; }
 }
 

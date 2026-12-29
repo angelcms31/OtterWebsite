@@ -127,7 +127,7 @@ export default function Contact() {
               disabled={status === 'sending'}
               whileTap={{ y: 6 }}
               transition={{ duration: 0.08 }}
-              className="min-h-14 rounded-xl bg-white text-lg font-semibold text-night shadow-[0_6px_0_#3d6dff] disabled:opacity-60"
+              className="min-h-14 rounded-xl bg-white text-lg font-semibold text-night shadow-[0_6px_0_#3d6dff] transition-colors duration-150 enabled:hover:bg-royal enabled:hover:text-white disabled:opacity-60"
             >
               {contact.submit}
             </motion.button>

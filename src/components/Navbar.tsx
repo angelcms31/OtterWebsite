@@ -67,7 +67,7 @@ export default function Navbar({ complete }: { complete: boolean }) {
         </div>
         <button
           type="button"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-pale/35 lg:hidden"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-pale/35 transition-colors duration-150 hover:border-ice hover:bg-ice hover:text-night lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}

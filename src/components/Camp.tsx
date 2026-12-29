@@ -47,7 +47,7 @@ function Lightbox({ index, onChange, onClose }: { index: number; onChange: (i: n
           { label: 'Next photo', Icon: ChevronRight, act: () => step(1) },
           { label: 'Close', Icon: X, act: onClose },
         ].map(({ label, Icon, act }) => (
-          <button key={label} type="button" aria-label={label} onClick={act} className="grid h-11 w-11 place-items-center rounded-full border border-pale/40">
+          <button key={label} type="button" aria-label={label} onClick={act} className="grid h-11 w-11 place-items-center rounded-full border border-pale/40 transition-colors duration-150 hover:border-ice hover:bg-ice hover:text-night">
             <Icon size={20} />
           </button>
         ))}

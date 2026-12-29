@@ -113,7 +113,7 @@ export default function Products() {
                 aria-controls="product-panel"
                 tabIndex={i === active ? 0 : -1}
                 onClick={() => select(i)}
-                className={`relative min-h-12 rounded-xl px-3 text-[15px] font-medium ${i === active ? 'text-white' : 'text-pale hover:text-white'}`}
+                className={`relative min-h-12 rounded-xl px-3 text-[15px] font-medium ${i === active ? 'text-white' : 'text-pale transition-colors duration-150 hover:bg-ice hover:text-night'}`}
               >
                 {i === active && (
                   <motion.span
