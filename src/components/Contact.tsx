@@ -4,7 +4,6 @@ import { contact } from '../content'
 import { useReduced } from '../lib/useMediaQuery'
 import Reveal from './Reveal'
 import SocialIcon from './SocialIcon'
-import SocialLinks from './SocialLinks'
 
 const viberNumber = contact.viber.number.replace(/[^\d+]/g, '')
 /** Direct ways to reach the team, shown as buttons above the social icons. */
@@ -105,7 +104,21 @@ export default function Contact() {
               </li>
             ))}
           </ul>
-          <SocialLinks links={socials} className="mt-6 max-[359px]:max-w-[180px]" />
+          <ul className="mt-6 flex flex-wrap gap-3 max-[359px]:max-w-[180px]">
+            {socials.map(({ platform, href, label }) => (
+              <li key={platform}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  className="grid h-12 w-12 place-items-center rounded-full border border-pale/30 bg-night transition-colors duration-150 hover:border-ice hover:bg-ice hover:text-night"
+                >
+                  <SocialIcon platform={platform} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
         <Reveal index={1}>
