@@ -244,7 +244,6 @@ function Edge({ side, name, onClick }: { side: 'left' | 'right'; name: string; o
   return (
     <button
       type="button"
-      data-cursor-quiet
       aria-label={left ? 'Previous officer' : 'Next officer'}
       onClick={onClick}
       className={`group/edge absolute inset-y-0 z-20 w-[12%] opacity-0 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:pointer-events-none ${left ? 'left-0' : 'right-0'}`}

@@ -16,7 +16,7 @@ export default function Values() {
           {values.items.map((v, i) => {
             const Icon = icons[i]
             return (
-              <li key={v.name} data-cursor className="group flex flex-col items-center">
+              <li key={v.name} className="group flex flex-col items-center">
                 <div className="relative" style={{ perspective: 800 }}>
                   <span aria-hidden className="absolute -inset-3 rounded-full bg-glow/50 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100" />
                   <motion.div

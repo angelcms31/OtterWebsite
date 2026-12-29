@@ -2,7 +2,6 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig } from 'motion/react'
 import { startSmoothScroll } from './lib/scroll'
 import { useLite, useReduced } from './lib/useMediaQuery'
-import Cursor from './components/Cursor'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
 import Loader from './components/Loader'
@@ -55,7 +54,6 @@ export default function App() {
       </main>
       {complete && <Footer />}
       <SecretOtter />
-      <Cursor />
     </MotionConfig>
   )
 }

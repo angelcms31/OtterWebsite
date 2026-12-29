@@ -38,7 +38,6 @@ export default function PowerUps() {
             return (
               <motion.article
                 key={item.title}
-                data-cursor
                 className="glass flex gap-4 p-5 sm:block sm:p-6"
                 initial={{ opacity: 0, scale: 0.6, rotateY: 100 }}
                 whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
