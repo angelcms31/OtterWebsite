@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { motion, useInView } from 'motion/react'
 import { contact } from '../content'
+import { lockScroll } from '../lib/scroll'
 import { useReduced } from '../lib/useMediaQuery'
 import Reveal from './Reveal'
 import SocialIcon from './SocialIcon'
@@ -42,19 +43,73 @@ function Countdown() {
   )
 }
 
+/** Shows the visitor what they wrote before it goes out. */
+function Confirm({ data, onSend, onBack }: { data: FormData; onSend: () => void; onBack: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const dialog = ref.current!
+    dialog.showModal()
+    lockScroll(true)
+    return () => {
+      lockScroll(false)
+      dialog.close()
+    }
+  }, [])
+
+  return (
+    <dialog
+      ref={ref}
+      data-lenis-prevent
+      aria-labelledby="confirm-title"
+      onCancel={(e) => {
+        e.preventDefault()
+        onBack()
+      }}
+      className="m-auto max-h-[90dvh] w-[min(92vw,480px)] overflow-y-auto rounded-2xl border border-pale/25 bg-deep p-6 text-white backdrop:bg-night/90 sm:p-8"
+    >
+      <h3 id="confirm-title" className="font-display text-3xl font-bold">
+        {contact.confirm.title}
+      </h3>
+      <dl className="mt-5 grid gap-4">
+        {['Name', 'Email', 'Message'].map((label) => (
+          <div key={label} className="min-w-0">
+            <dt className="text-sm text-pale">{label}</dt>
+            <dd className="mt-1 max-h-48 overflow-y-auto whitespace-pre-wrap break-words">{String(data.get(label.toLowerCase()))}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row-reverse">
+        <button type="button" autoFocus onClick={onSend} className="btn-white sm:flex-1">
+          {contact.submit}
+        </button>
+        <button type="button" onClick={onBack} className="btn-outline sm:flex-1">
+          {contact.confirm.back}
+        </button>
+      </div>
+    </dialog>
+  )
+}
+
 export default function Contact() {
+  const form = useRef<HTMLFormElement>(null)
+  const [draft, setDraft] = useState<FormData | null>(null)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail' | 'error'>('idle')
 
-  const submit = async (e: FormEvent<HTMLFormElement>) => {
+  const review = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const form = e.currentTarget
-    const data = new FormData(form)
+    setStatus('idle')
+    setDraft(new FormData(e.currentTarget))
+  }
+
+  const send = async (data: FormData) => {
+    setDraft(null)
     if (endpoint) {
       setStatus('sending')
       try {
         const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         if (!res.ok) throw new Error(String(res.status))
-        form.reset()
+        form.current?.reset()
         setStatus('sent')
       } catch {
         setStatus('error')
@@ -122,7 +177,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal index={1}>
-          <form onSubmit={submit} className="glass grid gap-5 p-6 sm:p-8">
+          <form ref={form} onSubmit={review} className="glass grid gap-5 p-6 sm:p-8">
             <label className="grid gap-2 text-sm">
               Name
               <input className="field" name="name" autoComplete="name" required />
@@ -150,6 +205,7 @@ export default function Contact() {
           </form>
         </Reveal>
       </div>
+      {draft && <Confirm data={draft} onSend={() => send(draft)} onBack={() => setDraft(null)} />}
     </section>
   )
 }

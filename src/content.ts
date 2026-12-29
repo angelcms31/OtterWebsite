@@ -319,6 +319,7 @@ export const contact = {
   yes: 'YES',
   copy: "Have an idea or a project? Let's build it — like no otter.",
   submit: 'Send message',
+  confirm: { title: 'Send this message?', back: 'Back' },
   messenger: { label: 'Message our page', href: 'https://m.me/61589876264556' },
   /** Number with country code, like +639171234567. The Viber button stays hidden while this is empty. */
   viber: { label: 'Chat on Viber', number: '+639915152060' },
