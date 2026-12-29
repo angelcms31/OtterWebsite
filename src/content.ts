@@ -139,7 +139,7 @@ export const team = {
       track: 'Tech',
       photo: asset('team/christian.webp'),
       links: {
-        Facebook: '',
+        Facebook: 'https://www.facebook.com/christianandrei.santiago.52',
         LinkedIn: 'https://www.linkedin.com/in/christian-andrei-santiago-csswb-807198317',
         GitHub: 'https://github.com/Chan2124',
       },
