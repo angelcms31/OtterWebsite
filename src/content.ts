@@ -335,7 +335,7 @@ export const contact = {
 }
 
 export const footer = {
-  legal: 'O.S.S. Software Development Services · DTI Business Name No. 8505688',
+  legal: 'O.S.S. Software Development Services',
   copyright: '© 2026 Otter Software Systems',
   egg: '+1 LIFE. You found the secret otter.',
 }
