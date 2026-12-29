@@ -27,7 +27,6 @@
   .btn-white { @apply btn bg-white text-night hover:bg-royal hover:text-white; }
   .btn-deep { @apply btn border border-glow/60 bg-navy text-white shadow-glow hover:border-ice hover:bg-ice hover:text-night; }
   .btn-outline { @apply btn border border-pale/45 text-white hover:border-ice hover:bg-ice hover:text-night; }
-  .field { @apply w-full rounded-xl border border-pale/35 bg-night/80 px-4 py-3 text-base text-white; }
   .nav-glass { @apply bg-night/75 backdrop-blur-lg; }
   .no-bar { scrollbar-width: none; }
   .no-bar::-webkit-scrollbar { display: none; }

@@ -318,8 +318,6 @@ export const contact = {
   title: 'CONTINUE?',
   yes: 'YES',
   copy: "Have an idea or a project? Let's build it — like no otter.",
-  submit: 'Send message',
-  confirm: { title: 'Send this message?', back: 'Back' },
   messenger: { label: 'Message our page', href: 'https://m.me/61589876264556' },
   /** Number with country code, like +639171234567. The Viber button stays hidden while this is empty. */
   viber: { label: 'Chat on Viber', number: '+639915152060' },
@@ -332,6 +330,36 @@ export const contact = {
     { platform: 'TikTok', handle: '@otterdigitals', href: 'https://www.tiktok.com/@otterdigitals' },
     { platform: 'LinkedIn', handle: 'Otter Software Systems', href: 'https://www.linkedin.com/company/otter-software-system/' },
     { platform: 'GitHub', handle: 'Otter Software Systems', href: 'https://github.com/Otter-Software-Systems' },
+  ],
+}
+
+export const faqs = {
+  title: 'FAQs',
+  items: [
+    {
+      q: 'How do I start a project with you?',
+      a: 'Message our page, chat with us on Viber or send an email. Tell us what you need and who will use it, and we can talk from there.',
+    },
+    {
+      q: 'What does OSS build?',
+      a: 'Practical software for students and businesses. Otter Digitals and Ottermart are already live, and Otter Org is in development.',
+    },
+    {
+      q: 'Is Otter Digitals really free?',
+      a: 'Yes. You can use its 30 PDF and image tools without an account or payment.',
+    },
+    {
+      q: 'Are my files safe in Otter Digitals?',
+      a: 'Your files are processed in your browser and never uploaded, so they stay on your device.',
+    },
+    {
+      q: 'Who can use Ottermart?',
+      a: 'Verified PLM students. They can buy, sell and chat there, with built-in safety features for meet-ups.',
+    },
+    {
+      q: 'What is Otter Camp?',
+      a: 'A 4-week hybrid program where PLM students learn how a real tech startup works. Season 1 ended with a Demo Day on December 17, 2026.',
+    },
   ],
 }
 

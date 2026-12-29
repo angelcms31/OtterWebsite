@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'motion/react'
 import { contact } from '../content'
-import { lockScroll } from '../lib/scroll'
 import { useReduced } from '../lib/useMediaQuery'
+import Faqs from './Faqs'
 import Reveal from './Reveal'
 import SocialIcon from './SocialIcon'
 
@@ -16,7 +16,6 @@ const services = [
   { platform: 'Email', label: contact.emailLabel, href: `mailto:${contact.email}` },
 ]
 const socials = contact.socials.map((s) => ({ ...s, label: `${s.platform}: ${s.handle}` }))
-const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined
 
 function Countdown() {
   const ref = useRef<HTMLSpanElement>(null)
@@ -43,93 +42,7 @@ function Countdown() {
   )
 }
 
-/** Shows the visitor what they wrote before it goes out. */
-function Confirm({ data, onSend, onBack }: { data: FormData; onSend: () => void; onBack: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const dialog = ref.current!
-    dialog.showModal()
-    lockScroll(true)
-    return () => {
-      lockScroll(false)
-      dialog.close()
-    }
-  }, [])
-
-  return (
-    <dialog
-      ref={ref}
-      data-lenis-prevent
-      aria-labelledby="confirm-title"
-      onCancel={(e) => {
-        e.preventDefault()
-        onBack()
-      }}
-      className="m-auto max-h-[90dvh] w-[min(92vw,480px)] overflow-y-auto rounded-2xl border border-pale/25 bg-deep p-6 text-white backdrop:bg-night/90 sm:p-8"
-    >
-      <h3 id="confirm-title" className="font-display text-3xl font-bold">
-        {contact.confirm.title}
-      </h3>
-      <dl className="mt-5 grid gap-4">
-        {['Name', 'Email', 'Message'].map((label) => (
-          <div key={label} className="min-w-0">
-            <dt className="text-sm text-pale">{label}</dt>
-            <dd className="mt-1 max-h-48 overflow-y-auto whitespace-pre-wrap break-words">{String(data.get(label.toLowerCase()))}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="mt-7 flex flex-col gap-3 sm:flex-row-reverse">
-        <button type="button" autoFocus onClick={onSend} className="btn-white sm:flex-1">
-          {contact.submit}
-        </button>
-        <button type="button" onClick={onBack} className="btn-outline sm:flex-1">
-          {contact.confirm.back}
-        </button>
-      </div>
-    </dialog>
-  )
-}
-
 export default function Contact() {
-  const form = useRef<HTMLFormElement>(null)
-  const [draft, setDraft] = useState<FormData | null>(null)
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail' | 'error'>('idle')
-
-  const review = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setStatus('idle')
-    setDraft(new FormData(e.currentTarget))
-  }
-
-  const send = async (data: FormData) => {
-    setDraft(null)
-    if (endpoint) {
-      setStatus('sending')
-      try {
-        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-        if (!res.ok) throw new Error(String(res.status))
-        form.current?.reset()
-        setStatus('sent')
-      } catch {
-        setStatus('error')
-      }
-    } else {
-      const subject = encodeURIComponent(`Project inquiry from ${data.get('name')}`)
-      const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`)
-      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`
-      setStatus('mail')
-    }
-  }
-
-  const message = {
-    idle: '',
-    sending: 'Sending your message…',
-    sent: 'Message sent. We’ll reply by email.',
-    mail: `Your email app should open with the message ready to send. If it doesn’t, write to ${contact.email}.`,
-    error: 'Your message didn’t send. Check your connection and try again.',
-  }[status]
-
   return (
     <section
       id="contact"
@@ -177,35 +90,9 @@ export default function Contact() {
         </Reveal>
 
         <Reveal index={1}>
-          <form ref={form} onSubmit={review} className="glass grid gap-5 p-6 sm:p-8">
-            <label className="grid gap-2 text-sm">
-              Name
-              <input className="field" name="name" autoComplete="name" required />
-            </label>
-            <label className="grid gap-2 text-sm">
-              Email
-              <input className="field" type="email" name="email" autoComplete="email" required />
-            </label>
-            <label className="grid gap-2 text-sm">
-              Message
-              <textarea className="field min-h-36 resize-y" name="message" required />
-            </label>
-            <motion.button
-              type="submit"
-              disabled={status === 'sending'}
-              whileTap={{ y: 6 }}
-              transition={{ duration: 0.08 }}
-              className="min-h-14 rounded-xl bg-white text-lg font-semibold text-night shadow-[0_6px_0_#3d6dff] transition-colors duration-150 enabled:hover:bg-royal enabled:hover:text-white disabled:opacity-60"
-            >
-              {contact.submit}
-            </motion.button>
-            <p role="status" className="min-h-6 text-sm text-pale">
-              {message}
-            </p>
-          </form>
+          <Faqs />
         </Reveal>
       </div>
-      {draft && <Confirm data={draft} onSend={() => send(draft)} onBack={() => setDraft(null)} />}
     </section>
   )
 }
