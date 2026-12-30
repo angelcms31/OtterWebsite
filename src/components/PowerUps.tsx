@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { FileLock2, GraduationCap, ShieldCheck, Wrench } from 'lucide-react'
 import { powerUps } from '../content'
 import { useLite, useReduced } from '../lib/useMediaQuery'
-import Reveal, { inView } from './Reveal'
+import Reveal from './Reveal'
 
 const icons = { privacy: FileLock2, access: Wrench, safety: ShieldCheck, skills: GraduationCap }
 
@@ -32,33 +32,38 @@ export default function PowerUps() {
         <Reveal>
           <h2 className="title">{powerUps.title}</h2>
         </Reveal>
-        <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4" style={{ perspective: 1200 }}>
+        {/* The grid starts the animation for every card. A card turned on its side is too thin for some browsers to notice. */}
+        <motion.div
+          className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-2"
+          style={{ perspective: 1200 }}
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           {powerUps.items.map((item, i) => {
             const Icon = icons[item.icon]
             return (
               <motion.article
                 key={item.title}
-                className="glass flex gap-4 p-5 sm:block sm:p-6"
-                initial={{ opacity: 0, scale: 0.6, rotateY: 100 }}
-                whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
-                viewport={inView}
+                className="glass flex gap-4 p-5 sm:gap-7 sm:p-8"
+                variants={{ hidden: { opacity: 0, scale: 0.6, rotateY: 100 }, shown: { opacity: 1, scale: 1, rotateY: 0 } }}
                 transition={{ type: 'spring', stiffness: 130, damping: 15, delay: i * 0.09 }}
               >
-                <div className="relative h-14 w-14 shrink-0">
+                <div className="relative h-14 w-14 shrink-0 sm:h-20 sm:w-20">
                   {!reduced && !lite && <Burst delay={0.35 + i * 0.09} />}
-                  <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-royal shadow-glow">
-                    <Icon aria-hidden size={26} />
+                  <span className="relative grid h-full w-full place-items-center rounded-2xl bg-royal shadow-glow">
+                    <Icon aria-hidden className="h-[26px] w-[26px] sm:h-9 sm:w-9" />
                   </span>
                 </div>
                 <div>
-                  <h3 className="pt-1 font-display text-xl font-bold leading-tight sm:mt-6 sm:pt-0 sm:text-2xl">{item.title}</h3>
-                  <p className="mt-2 text-[15px] sm:mt-3 leading-relaxed text-pale">{item.text}</p>
+                  <h3 className="pt-1 font-display text-2xl font-bold leading-tight sm:text-3xl">{item.title}</h3>
+                  <p className="mt-2 leading-relaxed text-pale sm:mt-3 sm:text-lg sm:leading-relaxed">{item.text}</p>
                   {item.source && <p className="mt-3 text-xs text-pale">{item.source}</p>}
                 </div>
               </motion.article>
             )
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   )
