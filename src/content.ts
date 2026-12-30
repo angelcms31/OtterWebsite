@@ -2,14 +2,14 @@
 
 const asset = (path: string) => `/assets/${path}`
 
-/** Facebook group, used in the contact and footer sections. */
+/** Facebook page and group, used in the contact section. */
+const pageUrl = 'https://www.facebook.com/profile.php?id=61589876264556'
 const communityUrl = 'https://www.facebook.com/groups/28520764287545404/'
 
 export const brand = {
   name: 'Otter Software Systems',
   logo: asset('logo/oss-logo.webp'),
   wordmark: asset('logo/oss-wordmark.webp'),
-  wordmarkFull: asset('logo/oss-wordmark-full.webp'),
 }
 
 export const loader = {
@@ -313,13 +313,13 @@ export const contact = {
   title: 'CONTINUE?',
   yes: 'YES',
   copy: "Have an idea or a project? Let's build it — like no otter.",
-  messenger: { label: 'Message our page', href: 'https://m.me/61589876264556' },
-  /** Number with country code, like +639171234567. The Viber button stays hidden while this is empty. */
-  viber: { label: 'Chat on Viber', number: '+639915152060' },
+  messenger: { label: 'Message our page', href: pageUrl },
+  /** Shown as written when someone presses the button. The Viber button stays hidden while this is empty. */
+  viber: { label: 'Chat on Viber', number: '+63 991 515 2060' },
   emailLabel: 'Email us',
   email: 'otterdigitals@gmail.com',
   socials: [
-    { platform: 'Facebook', handle: 'Otter Software Systems', href: 'https://www.facebook.com/profile.php?id=61589876264556' },
+    { platform: 'Facebook', handle: 'Otter Software Systems', href: pageUrl },
     { platform: 'Community', handle: 'Otter Community', href: communityUrl },
     { platform: 'Instagram', handle: '@otter.software', href: 'https://www.instagram.com/otter.software/' },
     { platform: 'TikTok', handle: '@otterdigitals', href: 'https://www.tiktok.com/@otterdigitals' },

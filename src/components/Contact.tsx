@@ -1,20 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useInView } from 'motion/react'
+import { Check, Copy } from 'lucide-react'
 import { contact } from '../content'
 import { useReduced } from '../lib/useMediaQuery'
 import Faqs from './Faqs'
 import Reveal from './Reveal'
 import SocialIcon from './SocialIcon'
 
-const viberNumber = contact.viber.number.replace(/[^\d+]/g, '')
-/** Direct ways to reach the team, shown as buttons above the social icons. */
-const services = [
-  { platform: 'Messenger', label: contact.messenger.label, href: contact.messenger.href },
-  ...(viberNumber
-    ? [{ platform: 'Viber', label: contact.viber.label, href: `viber://chat?number=${encodeURIComponent(viberNumber)}` }]
-    : []),
-  { platform: 'Email', label: contact.emailLabel, href: `mailto:${contact.email}` },
-]
+/** Buttons that show an address on the page instead of opening an app. */
+const addresses = [
+  { platform: 'Viber', label: contact.viber.label, text: contact.viber.number },
+  { platform: 'Email', label: contact.emailLabel, text: contact.email },
+].filter((a) => a.text)
 const socials = contact.socials.map((s) => ({ ...s, label: `${s.platform}: ${s.handle}` }))
 
 function Countdown() {
@@ -42,6 +39,89 @@ function Countdown() {
   )
 }
 
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+    } catch {
+      // Copying can be blocked by the browser. The address is still on screen.
+    }
+  }
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={copied ? 'Copied' : 'Copy'}
+      className="grid h-[46px] w-11 place-items-center rounded-full transition-colors duration-150 hover:bg-night/15"
+    >
+      {copied ? <Check aria-hidden size={18} /> : <Copy aria-hidden size={18} />}
+    </button>
+  )
+}
+
+/** Slides its content open and closed sideways. `phone` keeps it open on phones, where the buttons are stacked. */
+function Slide({ show, phone, children }: { show: boolean; phone?: boolean; children: ReactNode }) {
+  const closed = phone ? 'grid-cols-[1fr] sm:grid-cols-[0fr] sm:opacity-0' : 'grid-cols-[0fr] opacity-0'
+  return (
+    <span inert={!show} className={`grid transition-[grid-template-columns,opacity] duration-300 ease-out motion-reduce:transition-none ${show ? 'grid-cols-[1fr]' : closed}`}>
+      <span className="min-w-0 overflow-hidden whitespace-nowrap">{children}</span>
+    </span>
+  )
+}
+
+/**
+ * The Facebook page opens directly. Viber and email turn into their address when pressed,
+ * and the other one shrinks to its icon so everything stays on one line.
+ */
+function Services() {
+  const [open, setOpen] = useState('')
+  return (
+    <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <li>
+        <a href={contact.messenger.href} target="_blank" rel="noreferrer" className="btn-white w-full gap-3 sm:w-auto">
+          <SocialIcon platform="Messenger" />
+          {contact.messenger.label}
+        </a>
+      </li>
+      {addresses.map(({ platform, label, text }) => {
+        const on = platform === open
+        const small = open !== '' && !on
+        return (
+          <li
+            key={platform}
+            className={`flex justify-center rounded-full border text-[15px] font-medium max-[359px]:text-sm transition-colors duration-150 ${
+              on ? 'border-ice bg-ice text-night' : 'border-pale/45 text-white hover:border-ice hover:bg-ice hover:text-night'
+            }`}
+          >
+            <button
+              type="button"
+              aria-expanded={on}
+              aria-label={on ? `${label}: ${text}` : label}
+              onClick={() => setOpen(on ? '' : platform)}
+              className={`flex h-[46px] items-center justify-center rounded-full transition-[padding] duration-300 ease-out motion-reduce:transition-none ${
+                on ? 'pl-5 pr-1 max-[359px]:pl-3' : small ? 'w-full px-6 sm:w-auto sm:px-[13px]' : 'w-full px-6 sm:w-auto'
+              }`}
+            >
+              <SocialIcon platform={platform} />
+              <Slide show={!on && !small} phone={small}>
+                <span className="pl-3">{label}</span>
+              </Slide>
+              <Slide show={on}>
+                <span className="pl-3">{text}</span>
+              </Slide>
+            </button>
+            <Slide show={on}>
+              <CopyButton text={text} />
+            </Slide>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
 export default function Contact() {
   return (
     <section
@@ -58,20 +138,7 @@ export default function Contact() {
             <Countdown />
           </p>
           <p className="mt-7 max-w-[36ch] text-xl leading-relaxed">{contact.copy}</p>
-          <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            {services.map(({ platform, label, href }) => (
-              <li key={platform}>
-                <a
-                  href={href}
-                  {...(platform === 'Messenger' && { target: '_blank', rel: 'noreferrer' })}
-                  className={`${platform === 'Messenger' ? 'btn-white' : 'btn-outline'} w-full gap-3 sm:w-auto`}
-                >
-                  <SocialIcon platform={platform} />
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <Services />
           <ul className="mt-6 flex flex-wrap gap-3 max-[359px]:max-w-[180px]">
             {socials.map(({ platform, href, label }) => (
               <li key={platform}>
