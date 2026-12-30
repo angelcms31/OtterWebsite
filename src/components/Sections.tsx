@@ -1,9 +1,8 @@
 import { useEffect } from 'react'
-import { marquees } from '../content'
 import { restorePlace } from '../lib/scroll'
 import Camp from './Camp'
 import Contact from './Contact'
-import Marquee from './Marquee'
+import Divider from './Divider'
 import Partner from './Partner'
 import PowerUps from './PowerUps'
 import Products from './Products'
@@ -31,16 +30,23 @@ export default function Sections({ onReady }: { onReady: () => void }) {
 
   return (
     <>
-      <Marquee words={marquees.first} />
+      <Divider />
       <Story />
+      <Divider />
       <Team />
-      <Marquee words={marquees.second} direction={-1} />
+      <Divider />
       <Products />
+      <Divider />
       <Reach />
+      <Divider />
       <PowerUps />
+      <Divider />
       <Values />
+      <Divider />
       <Camp />
+      <Divider />
       <Partner />
+      <Divider />
       <Contact />
     </>
   )

@@ -39,11 +39,6 @@ export const hero = {
   scroll: 'SCROLL',
 }
 
-export const marquees = {
-  first: ['SOFTWARE BUILT FOR THE PEOPLE'],
-  second: ['INTEGRITY', 'INGENUITY', 'PARITY', 'TENACITY'],
-}
-
 export const story = {
   title: 'STORY MODE',
   intro:
@@ -135,7 +130,7 @@ export const team = {
       short: 'Christian',
       role: 'Chief Technology Officer',
       founder: true,
-      leads: 'Leads product engineering and the technical direction of Otter Digitals, Ottermart and Otter Org.',
+      leads: 'Leads product engineering and the overall technical direction.',
       track: 'Tech',
       photo: asset('team/christian.webp'),
       links: {
